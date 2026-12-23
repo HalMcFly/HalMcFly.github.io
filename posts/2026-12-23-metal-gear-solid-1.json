@@ -1,28 +1,25 @@
 {
-  "file_name": "2026-12-23-metal-gear-solid-1.json",
-  "archive": "HAL Archives",
-  "part": 1,
-  "status": "draft_continued",
+  "id": "2026-12-23-metal-gear-solid-1",
+  "edition": "ED. 01",
+  "category": "videojuegos",
+  "subtag": "",
+  "date": "2026-12-23",
   "title": "La gran experiencia de Metal Gear Solid: cuando el sillón se volvió cine",
-  "subtitle": "Recuerdos de una primera infiltración donde cada llamada por códec pesaba más que una bala.",
-  "game": "Metal Gear Solid (PS1)",
-  "author": "Diego Coca Anzaldo",
-  "sections": [
+  "standfirst": "Recuerdos de una primera infiltración donde cada llamada por códec pesaba más que una bala.",
+  "cover": "",
+  "caption": "Portada · HAL Archives",
+  "blocks": [
     {
-      "id": "adquisicion-y-primer-contacto",
-      "heading": "Cómo llegó el juego y la primera impresión",
-      "content": "No recuerdo el año exacto, pero sí la sensación de tener en las manos algo que se sentía distinto a cualquier otro disco de PlayStation. Entre verlo jugar a mi hermano y jugarlo yo mismo, Metal Gear Solid se quedó pegado como una memoria doble: la de mirar desde el sillón y la de agarrar el joystick y entender que acá había dirección de cine, tensión y un mundo que no te trataba como a un chico."
+      "type": "p",
+      "text": "No recuerdo el año exacto, pero sí la sensación de tener en las manos algo que se sentía distinto a cualquier otro disco de PlayStation. Entre verlo jugar a mi hermano y jugarlo yo mismo, Metal Gear Solid se quedó pegado como una memoria doble: la de mirar desde el sillón y la de agarrar el joystick y entender que acá había dirección de cine, tensión y un mundo que no te trataba como a un chico."
     },
     {
-      "id": "presentacion-de-personajes",
-      "heading": "La presentación de personajes y el tono de película",
-      "content": "Desde el arranque, el juego te acomoda el cuerpo con la presentación de los personajes y ese clima de operación encubierta. Solid Snake no entra como un héroe de cartelera gritando frases hechas; entra callado, midiendo cada esquina, mientras el códec y las briefings te van armando el rompecabezas de Shadow Moses. Te da la sensación de que cada nombre que aparece en pantalla va a pesar más adelante."
+      "type": "p",
+      "text": "Desde el arranque, el juego te acomoda el cuerpo con la presentación de los personajes y ese clima de operación encubierta. Solid Snake no entra como un héroe de cartelera gritando frases hechas; entra callado, midiendo cada esquina, mientras el códec y las briefings te van armando el rompecabezas de Shadow Moses. Te da la sensación de que cada nombre que aparece en pantalla va a pesar más adelante."
     },
     {
-      "id": "infiltracion-y-baker",
-      "heading": "De los primeros pasos hasta Kenneth Baker",
-      "content": "Avanzar por los primeros pasillos, esquivar cámaras y escuchar las advertencias del equipo te mete de lleno en el sigilo. Cuando finalmente llegás a Kenneth Baker, el presidente de ArmsTech, el tono sube un cambio: ya no es solo infiltrarse, es empezar a oler que detrás del secuestro y las exigencias hay intereses políticos y secretos que nadie quiere blanquear."
+      "type": "p",
+      "text": "Avanzar por los primeros pasillos, esquivar cámaras y escuchar las advertencias del equipo te mete de lleno en el sigilo. Cuando finalmente llegás a Kenneth Baker, el presidente de ArmsTech, el tono sube un cambio: ya no es solo infiltrarse, es empezar a oler que detrás del secuestro y las exigencias hay intereses políticos y secretos que nadie quiere blanquear."
     }
-  ],
-  "next_part_target": "Desde después de Baker (sensor, ascensor, Vulcan Raven, Hind D y campo de nieve) hasta la paranoia con Master Miller."
+  ]
 }
