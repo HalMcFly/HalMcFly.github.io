@@ -6,7 +6,7 @@
   "date": "2026-12-23",
   "title": "La gran experiencia de Metal Gear Solid: cuando el sillón se volvió cine",
   "standfirst": "Recuerdos de una primera infiltración donde cada llamada por códec pesaba más que una bala.",
-  "cover": "",
+  "cover": "https://res.cloudinary.com/anibrqcc/image/upload/v1798031754/Gemini_Generated_Image_66fdcb2aa2c7e9c1.jpg",
   "caption": "Portada · HAL Archives",
   "blocks": [
     {
@@ -95,15 +95,19 @@
     },
     {
       "type": "p",
-      "text": "Al salir por el pasaje oculto que Mantis había dejado abierto, el camino desembocaba en una cueva helada llena de lobos. A mí esa parte me dio miedo de verdad. Venía con los nervios al límite por lo de Mantis y de golpe me metían en un lugar oscuro, escuchando gruñidos y viendo sombras moverse entre la nieve sin saber en qué momento me iban a saltar encima. Aunque Meryl lograba calmar a los cachorros para que pudiéramos pasar, yo igual caminaba pegado a la pantalla con el cuerpo tenso, sintiendo que un paso en falso me dejaba rodeado."
+      "text": "Al salir por el pasaje oculto que Mantis había dejado abierto, el camino descendía hacia una cueva oscura habitada por lobos. A mí esa parte me dio un miedo que todavía recuerdo con claridad, al punto de que esa noche directamente no pude dormir. Venía con los nervios al límite por lo de Mantis y de golpe me metían en un encierro helado, escuchando gruñidos y viendo sombras moverse entre las rocas sin saber en qué momento me iban a saltar encima. Aunque Meryl lograba calmar a los cachorros para que pudiéramos cruzar, yo caminaba pegado a la pantalla con el cuerpo rígido, convencido de que cualquier paso en falso me dejaba rodeado."
     },
     {
       "type": "p",
-      "text": "Superada la cueva, el mapa se abría hacia un pasillo gigantesco a cielo abierto que conducía a la torre de comunicaciones. Por unos segundos bajé la guardia pensando que lo peor ya había pasado, mientras Meryl caminaba adelante charlando con Snake. Y ahí el juego me pegó otro susto seco: el punto rojo en la nieve, el disparo de Sniper Wolf y Meryl cayendo herida delante de mis ojos. Verla arrastrarse mientras no podía acercarme sin que me volaran la cabeza me generó una impotencia terrible. Encima, cuando Campbell y Otacon avisaron por códec que no quedaba otra que volver hasta la armería a buscar el rifle PSG 1, me cayó el peso entero de la situación: tenía que desandar el camino solo y volver a meterme en la cueva de los lobos, esta vez sin Meryl y con el miedo de que ahora sí me atacaran, mientras en la cabeza solo me quedaba la imagen de ella tirada en la nieve."
+      "text": "Superada la cueva, el recorrido desembocaba en un pasillo subterráneo inmenso, un corredor interior de hormigón y acero que conducía hacia la torre de comunicaciones. Por unos segundos bajé la guardia pensando que el peligro inmediato había quedado atrás, mientras Meryl caminaba adelante charlando con Snake. Y ahí el silencio se quebró de golpe: el destello de una mira láser, el estruendo seco de un rifle resonando entre las paredes cerradas y Meryl cayendo herida sobre el piso duro delante de mis ojos. Verla sangrar y arrastrarse en medio de ese pasillo desnudo, sabiendo que Sniper Wolf la estaba usando como carnada y que acercarme significaba entregar la cabeza, me dejó con una impotencia helada. Cuando Campbell y Otacon avisaron por códec que no había otra salida que retroceder hasta la armería para buscar el rifle PSG 1, me cayó encima todo el peso de la trampa: tenía que volver solo por la cueva de los lobos, sin Meryl y con el terror de que ahora sí me atacaran, cargando en la cabeza la imagen de ella tirada en el hormigón."
     },
     {
       "type": "p",
-      "text": "Cuando por fin regresabas al pasillo de la torre con el PSG 1 al hombro y arrancaba el primer duelo contra Sniper Wolf, el ritmo del juego cambiaba por completo. Ya no servían los reflejos rápidos ni el cuerpo a cuerpo: todo se reducía a respiración, paciencia y nervios de acero bajo la ventisca. Tomar Diazepam para frenar el temblor del pulso, buscar el brillo fugaz de su mira al fondo del corredor y calcular cada disparo transformaba el tiroteo en una pulseada psicológica. Al lograr herirla y obligarla a retirarse, no había festejo posible; solo el alivio amargo de haber sobrevivido a la trampa y la necesidad inmediata de correr hacia donde había caído Meryl."
+      "text": "De vuelta en el pasillo subterráneo con el PSG 1 al hombro, el primer duelo contra Sniper Wolf cambiaba el pulso del juego por completo. Ya no servían los reflejos rápidos ni el cuerpo a cuerpo: todo se reducía a controlar la respiración, tomar Diazepam para aquietar el temblor de la mira y buscar el brillo fugaz de su silueta al fondo del corredor. Cada disparo era una pulseada de nervios en cámara lenta. Cuando logré herirla y el pasillo volvió a quedar en silencio, corrí hacia el final convencido de haber ganado el duelo, pero la trampa recién empezaba: no la había derrotado. Al cruzar el umbral, Sniper Wolf me sorprendió por la espalda rodeada de soldados, desarmando cualquier sensación de victoria y arrastrándome directo hacia la sala de torturas donde ya esperaban Liquid Snake y Revolver Ocelot."
+    },
+    {
+      "type": "p",
+      "text": "Nota de edición: esta crónica entra en pausa por el momento. La infiltración en Shadow Moses sigue en desarrollo y pronto continuará desde la sala de torturas hasta el final del segundo CD."
     }
   ]
 }
