@@ -1,16 +1,32 @@
 [
   {
-    "id": "ed-01",
+    "id": "hal-01",
     "edition": "ED. 01",
     "category": "cine",
+    "subtag": "ensayo",
     "date": "2026-12-23",
-    "title": "El peso del encuadre cuando sobra el diálogo",
-    "standfirst": "Primera crónica en formato columna.",
+    "title": "Encuadres que sostienen una película",
+    "standfirst": "Nota de apertura para probar el suplemento.",
     "cover": "https://res.cloudinary.com/demo/image/upload/sample.jpg",
-    "caption": "Captura de referencia en Cloudinary",
+    "caption": "Captura de referencia · Cloudinary",
     "paragraphs": [
-      "Primer párrafo de prueba para verificar la portada.",
-      "Segundo párrafo con tu opinión."
+      "Primer párrafo de la reseña o reflexión.",
+      "Segundo párrafo con el cierre."
+    ],
+    "youtubeId": ""
+  },
+  {
+    "id": "hal-02",
+    "edition": "ED. 02",
+    "category": "musica",
+    "subtag": "album",
+    "date": "2026-12-22",
+    "title": "Discos para escuchar de noche",
+    "standfirst": "Producción, transiciones y climas.",
+    "cover": "https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg",
+    "caption": "Archivo de referencia · Cloudinary",
+    "paragraphs": [
+      "Cuando un disco funciona como arco completo, el orden de pistas importa tanto como el sonido."
     ],
     "youtubeId": ""
   }
