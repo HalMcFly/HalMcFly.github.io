@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODEC // ARCHIVO PERSONAL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0e1312;
+      --bg-panel: #161e1c;
+      --bg-panel-hover: #1c2724;
+      --border-pixel: #2b3a36;
+      --text-main: #d8e2dc;
+      --text-muted: #93a69e;
+      --accent-mg: #689f7a;
+      --accent-cyan: #5c8d89;
+      --accent-amber: #e09f3e;
+      --max-reader: 760px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: "IBM Plex Mono", monospace;
+      line-height: 1.7;
+      background-image:
+        linear-gradient(rgba(104, 159, 122, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(104, 159, 122, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding: 28px 16px 72px;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Cabecera estilo códec */
+    header.codec-header {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-pixel);
+      box-shadow: 4px 4px 0 #070a09;
+      padding: 22px;
+      margin-bottom: 26px;
+      position: relative;
+    }
+
+    .codec-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px dashed var(--border-pixel);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .signal {
+      color: var(--accent-mg);
+      font-weight: 600;
+    }
+
+    .time-stamp {
+      color: var(--accent-amber);
+      border: 1px solid rgba(224, 159, 62, 0.45);
+      padding: 2px 8px;
+      background: rgba(224, 159, 62, 0.08);
+    }
+
+    h1.pixel-title {
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(16px, 3vw, 24px);
+      line-height: 1.5;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 68ch;
+    }
+
+    /* Filtros */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--bg-panel);
+      color: var(--text-muted);
+      border: 2px solid var(--border-pixel);
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--bg-main);
+      background: var(--accent-mg);
+      border-color: var(--accent-mg);
+      transform: translate(-1px, -1px);
+    }
+
+    /* Grilla tipo revista / galería */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    article.card {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-pixel);
+      box-shadow: 4px 4px 0 #070a09;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    article.card:hover {
+      transform: translate(-2px, -2px);
+      border-color: var(--accent-cyan);
+      background: var(--bg-panel-hover);
+    }
+
+    .card-cover {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2px solid var(--border-pixel);
+      background: #0b0f0e;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tag {
+      color: var(--accent-amber);
+      border: 1px solid rgba(224, 159, 62, 0.4);
+      padding: 1px 7px;
+    }
+
+    .date {
+      color: var(--text-muted);
+    }
+
+    .card h2 {
+      font-size: 17px;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .read-btn {
+      align-self: flex-start;
+      margin-top: 6px;
+      background: transparent;
+      color: var(--accent-mg);
+      border: 1px solid var(--accent-mg);
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .read-btn:hover {
+      background: var(--accent-mg);
+      color: var(--bg-main);
+    }
+
+    /* Modal de lectura cómoda */
+    dialog.reader {
+      width: min(var(--max-reader), 94vw);
+      margin: auto;
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 2px solid var(--accent-cyan);
+      box-shadow: 8px 8px 0 #050707;
+      padding: 0;
+    }
+
+    dialog::backdrop {
+      background: rgba(5, 8, 7, 0.82);
+    }
+
+    .reader-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-pixel);
+      background: #111816;
+      font-size: 12px;
+    }
+
+    .close-btn {
+      background: transparent;
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+      padding: 4px 10px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .reader-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .reader-content img {
+      width: 100%;
+      max-height: 420px;
+      object-fit: cover;
+      border: 1px solid var(--border-pixel);
+    }
+
+    .reader-content h2 {
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .reader-content p {
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border-pixel);
+      background: #090c0b;
+    }
+
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border-pixel);
+      padding-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="codec-header">
+      <div class="codec-top">
+        <span class="signal">● FREQ 141.80 // BITÁCORA ACTIVA</span>
+        <span class="time-stamp" id="clock">OUTATIME // --:--</span>
+      </div>
+      <h1 class="pixel-title">ARCHIVO NOCTURNO</h1>
+      <p class="subtitle">
+        Notas sobre series, películas, música y cosas sueltas de la vida. Imágenes en Cloudinary y videos embebidos.
+      </p>
+    </header>
+
+    <nav class="filters" aria-label="Categorías">
+      <button class="filter-btn active" data-filter="all">Todo</button>
+      <button class="filter-btn" data-filter="cine">Cine</button>
+      <button class="filter-btn" data-filter="series">Series</button>
+      <button class="filter-btn" data-filter="diario">Diario</button>
+    </nav>
+
+    <main class="grid" id="posts-grid"></main>
+
+    <footer>
+      Publicado con GitHub Pages · Media externa en Cloudinary · Sin rastreo comercial
+    </footer>
+  </div>
+
+  <dialog class="reader" id="reader-modal">
+    <div class="reader-head">
+      <span id="reader-meta">ENTRADA</span>
+      <button class="close-btn" id="close-reader">CERRAR [ESC]</button>
+    </div>
+    <div class="reader-content" id="reader-body"></div>
+  </dialog>
+
+  <script>
+    // Edita este arreglo para agregar tus entradas.
+    // Reemplaza `cover` con la URL segura (https://...) de Cloudinary.
+    // Si no quieres video en un post, deja `youtubeId: ""`.
+    const POSTS = [
+      {
+        id: "post-01",
+        title: "Encuadres que se quedan en la cabeza",
+        category: "cine",
+        date: "2026-12-23",
+        cover: "https://res.cloudinary.com/demo/image/upload/sample.jpg",
+        excerpt: "Primer ensayo de prueba para comprobar el contraste nocturno, las tarjetas y la lectura centrada.",
+        paragraphs: [
+          "A veces una película no se recuerda por su trama sino por el ritmo de tres planos seguidos.",
+          "Este espacio está pensado para guardar capturas, ideas cortas y cruces con lo que estoy escuchando o viviendo."
+        ],
+        youtubeId: ""
+      },
+      {
+        id: "post-02",
+        title: "Notas de madrugada sin algoritmo",
+        category: "diario",
+        date: "2026-12-20",
+        cover: "https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg",
+        excerpt: "Separar el cuaderno personal del trabajo técnico cambia por completo cómo escribes.",
+        paragraphs: [
+          "Tener un rincón oscuro y propio quita la presión de sonar como un portafolio.",
+          "Aquí entran tanto cierres de temporada como reflexiones que no necesitan conclusión."
+        ],
+        youtubeId: ""
+      }
+    ];
+
+    const grid = document.getElementById("posts-grid");
+    const modal = document.getElementById("reader-modal");
+    const readerBody = document.getElementById("reader-body");
+    const readerMeta = document.getElementById("reader-meta");
+    const closeBtn = document.getElementById("close-reader");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function renderPosts(filter = "all") {
+      const visible = filter === "all"
+        ? POSTS
+        : POSTS.filter((p) => p.category === filter);
+
+      grid.innerHTML = visible.map((post) => `
+        <article class="card">
+          <img class="card-cover" src="${post.cover}" alt="${post.title}" loading="lazy" />
+          <div class="card-body">
+            <div class="meta">
+              <span class="tag">${post.category}</span>
+              <span class="date">${post.date}</span>
+            </div>
+            <h2>${post.title}</h2>
+            <p>${post.excerpt}</p>
+            <button class="read-btn" data-id="${post.id}">Leer entrada</button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".read-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openPost(btn.dataset.id));
+      });
+    }
+
+    function openPost(id) {
+      const post = POSTS.find((p) => p.id === id);
+      if (!post) return;
+
+      readerMeta.textContent = `${post.category.toUpperCase()} · ${post.date}`;
+      const videoHtml = post.youtubeId
+        ? `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${post.youtubeId}" title="${post.title}" allowfullscreen></iframe></div>`
+        : "";
+
+      readerBody.innerHTML = `
+        <h2>${post.title}</h2>
+        <img src="${post.cover}" alt="${post.title}" />
+        ${post.paragraphs.map((text) => `<p>${text}</p>`).join("")}
+        ${videoHtml}
+      `;
+      modal.showModal();
+    }
+
+    closeBtn.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPosts(btn.dataset.filter);
+      });
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      document.getElementById("clock").textContent = `TIME // ${hh}:${mm}`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 30000);
+    renderPosts();
+  </script>
+</body>
+</html>
