@@ -3,435 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CODEC // ARCHIVO PERSONAL</title>
+  <title>SUPLEMENTO // ARCHIVO NOCTURNO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #0e1312;
-      --bg-panel: #161e1c;
-      --bg-panel-hover: #1c2724;
-      --border-pixel: #2b3a36;
-      --text-main: #d8e2dc;
-      --text-muted: #93a69e;
-      --accent-mg: #689f7a;
-      --accent-cyan: #5c8d89;
-      --accent-amber: #e09f3e;
-      --max-reader: 760px;
+      --bg: #0e1312;
+      --paper: #141c1a;
+      --ink: #dde6e0;
+      --muted: #98aba3;
+      --rule: #2b3a36;
+      --mg: #689f7a;
+      --amber: #e09f3e;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: "IBM Plex Mono", monospace;
-      line-height: 1.7;
-      background-image:
-        linear-gradient(rgba(104, 159, 122, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(104, 159, 122, 0.03) 1px, transparent 1px);
-      background-size: 24px 24px;
-      padding: 28px 16px 72px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Newsreader", Georgia, serif;
+      line-height: 1.65;
+      padding: 24px 16px 72px;
     }
-
-    .wrap {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    /* Cabecera estilo códec */
-    header.codec-header {
-      background: var(--bg-panel);
-      border: 2px solid var(--border-pixel);
-      box-shadow: 4px 4px 0 #070a09;
-      padding: 22px;
-      margin-bottom: 26px;
-      position: relative;
-    }
-
-    .codec-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px dashed var(--border-pixel);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .signal {
-      color: var(--accent-mg);
-      font-weight: 600;
-    }
-
-    .time-stamp {
-      color: var(--accent-amber);
-      border: 1px solid rgba(224, 159, 62, 0.45);
-      padding: 2px 8px;
-      background: rgba(224, 159, 62, 0.08);
-    }
-
-    h1.pixel-title {
-      font-family: "Press Start 2P", monospace;
-      font-size: clamp(16px, 3vw, 24px);
-      line-height: 1.5;
-      color: var(--text-main);
-      letter-spacing: 0.5px;
-      margin-bottom: 10px;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 14px;
-      max-width: 68ch;
-    }
-
-    /* Filtros */
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+    .sheet { max-width: 1040px; margin: 0 auto; }
+    .masthead {
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 0 18px;
       margin-bottom: 24px;
     }
-
-    .filter-btn {
-      background: var(--bg-panel);
-      color: var(--text-muted);
-      border: 2px solid var(--border-pixel);
-      padding: 8px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      cursor: pointer;
-      transition: transform 0.08s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .filter-btn:hover,
-    .filter-btn.active {
-      color: var(--bg-main);
-      background: var(--accent-mg);
-      border-color: var(--accent-mg);
-      transform: translate(-1px, -1px);
-    }
-
-    /* Grilla tipo revista / galería */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
-    }
-
-    article.card {
-      background: var(--bg-panel);
-      border: 2px solid var(--border-pixel);
-      box-shadow: 4px 4px 0 #070a09;
+    .kicker-row {
       display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      transition: transform 0.12s ease, border-color 0.15s ease;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
     }
-
-    article.card:hover {
-      transform: translate(-2px, -2px);
-      border-color: var(--accent-cyan);
-      background: var(--bg-panel-hover);
+    .kicker-row .amber { color: var(--amber); }
+    .masthead h1 {
+      font-family: "Press Start 2P", monospace;
+      font-size: clamp(15px, 2.8vw, 22px);
+      line-height: 1.5;
+      text-align: center;
+      letter-spacing: 0.04em;
     }
-
-    .card-cover {
+    .nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .nav button {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--rule);
+      padding: 5px 12px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .nav button.active, .nav button:hover {
+      color: var(--bg);
+      background: var(--mg);
+      border-color: var(--mg);
+    }
+    .edition-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .edition-grid { grid-template-columns: 1fr; }
+    }
+    .lead-story {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 20px;
+    }
+    .lead-story img {
       width: 100%;
       aspect-ratio: 16 / 10;
       object-fit: cover;
-      display: block;
-      border-bottom: 2px solid var(--border-pixel);
-      background: #0b0f0e;
+      border: 1px solid var(--rule);
+      margin-bottom: 10px;
     }
-
-    .card-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .caption {
+      font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
-
-    .tag {
-      color: var(--accent-amber);
-      border: 1px solid rgba(224, 159, 62, 0.4);
-      padding: 1px 7px;
+    .lead-story h2 { font-size: clamp(24px, 3.4vw, 34px); line-height: 1.18; margin-bottom: 10px; }
+    .standfirst { font-style: italic; color: var(--muted); font-size: 18px; margin-bottom: 14px; }
+    .columns { column-count: 2; column-gap: 22px; font-size: 16px; }
+    @media (max-width: 640px) { .columns { column-count: 1; } }
+    .columns p { margin-bottom: 12px; text-indent: 1.2em; }
+    .side-column { display: flex; flex-direction: column; gap: 16px; }
+    .brief {
+      background: var(--paper);
+      border-left: 3px solid var(--amber);
+      border-top: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 16px;
     }
-
-    .date {
-      color: var(--text-muted);
+    .brief-meta {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--amber);
+      margin-bottom: 6px;
     }
-
-    .card h2 {
-      font-size: 17px;
-      line-height: 1.35;
-      color: var(--text-main);
-    }
-
-    .card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      flex: 1;
-    }
-
-    .read-btn {
-      align-self: flex-start;
-      margin-top: 6px;
+    .brief h3 { font-size: 19px; line-height: 1.25; margin-bottom: 6px; }
+    .brief p { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+    .open-btn {
       background: transparent;
-      color: var(--accent-mg);
-      border: 1px solid var(--accent-mg);
-      padding: 7px 12px;
-      font-family: inherit;
-      font-size: 12.5px;
+      color: var(--mg);
+      border: 1px solid var(--mg);
+      padding: 5px 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
       cursor: pointer;
     }
-
-    .read-btn:hover {
-      background: var(--accent-mg);
-      color: var(--bg-main);
-    }
-
-    /* Modal de lectura cómoda */
+    .open-btn:hover { background: var(--mg); color: var(--bg); }
     dialog.reader {
-      width: min(var(--max-reader), 94vw);
+      width: min(720px, 94vw);
       margin: auto;
-      background: var(--bg-panel);
-      color: var(--text-main);
-      border: 2px solid var(--accent-cyan);
-      box-shadow: 8px 8px 0 #050707;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--mg);
       padding: 0;
     }
-
-    dialog::backdrop {
-      background: rgba(5, 8, 7, 0.82);
-    }
-
-    .reader-head {
+    dialog::backdrop { background: rgba(5, 8, 7, 0.85); }
+    .reader-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border-pixel);
-      background: #111816;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--rule);
+      font-family: "IBM Plex Mono", monospace;
       font-size: 12px;
     }
-
-    .close-btn {
-      background: transparent;
-      color: var(--accent-amber);
-      border: 1px solid var(--accent-amber);
-      padding: 4px 10px;
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .reader-content {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .reader-content img {
-      width: 100%;
-      max-height: 420px;
-      object-fit: cover;
-      border: 1px solid var(--border-pixel);
-    }
-
-    .reader-content h2 {
-      font-size: 22px;
-      line-height: 1.3;
-    }
-
-    .reader-content p {
-      font-size: 15px;
-      color: var(--text-main);
-    }
-
-    .video-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 1px solid var(--border-pixel);
-      background: #090c0b;
-    }
-
-    .video-box iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    footer {
-      margin-top: 40px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--text-muted);
-      border-top: 1px dashed var(--border-pixel);
-      padding-top: 18px;
-    }
+    .reader-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+    .reader-body img { width: 100%; max-height: 400px; object-fit: cover; }
+    .reader-body p { font-size: 18px; }
+    .video-box { aspect-ratio: 16 / 9; border: 1px solid var(--rule); }
+    .video-box iframe { width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="codec-header">
-      <div class="codec-top">
-        <span class="signal">● FREQ 141.80 // BITÁCORA ACTIVA</span>
-        <span class="time-stamp" id="clock">OUTATIME // --:--</span>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="kicker-row">
+        <span>CODEC // SUPLEMENTO PERSONAL</span>
+        <span class="amber" id="edition-date">2026-12-23</span>
       </div>
-      <h1 class="pixel-title">ARCHIVO NOCTURNO</h1>
-      <p class="subtitle">
-        Notas sobre series, películas, música y cosas sueltas de la vida. Imágenes en Cloudinary y videos embebidos.
-      </p>
+      <h1>ARCHIVO NOCTURNO</h1>
+      <nav class="nav">
+        <button class="active" data-cat="all">Portada</button>
+        <button data-cat="cine">Cine</button>
+        <button data-cat="series">Series</button>
+        <button data-cat="diario">Diario</button>
+      </nav>
     </header>
-
-    <nav class="filters" aria-label="Categorías">
-      <button class="filter-btn active" data-filter="all">Todo</button>
-      <button class="filter-btn" data-filter="cine">Cine</button>
-      <button class="filter-btn" data-filter="series">Series</button>
-      <button class="filter-btn" data-filter="diario">Diario</button>
-    </nav>
-
-    <main class="grid" id="posts-grid"></main>
-
-    <footer>
-      Publicado con GitHub Pages · Media externa en Cloudinary · Sin rastreo comercial
-    </footer>
+    <main class="edition-grid" id="edition"></main>
   </div>
 
-  <dialog class="reader" id="reader-modal">
-    <div class="reader-head">
-      <span id="reader-meta">ENTRADA</span>
-      <button class="close-btn" id="close-reader">CERRAR [ESC]</button>
+  <dialog class="reader" id="reader">
+    <div class="reader-top">
+      <span id="reader-kicker">NOTA</span>
+      <button class="open-btn" id="close-reader">Cerrar</button>
     </div>
-    <div class="reader-content" id="reader-body"></div>
+    <div class="reader-body" id="reader-body"></div>
   </dialog>
 
   <script>
-    // Edita este arreglo para agregar tus entradas.
-    // Reemplaza `cover` con la URL segura (https://...) de Cloudinary.
-    // Si no quieres video en un post, deja `youtubeId: ""`.
-    const POSTS = [
-      {
-        id: "post-01",
-        title: "Encuadres que se quedan en la cabeza",
-        category: "cine",
-        date: "2026-12-23",
-        cover: "https://res.cloudinary.com/demo/image/upload/sample.jpg",
-        excerpt: "Primer ensayo de prueba para comprobar el contraste nocturno, las tarjetas y la lectura centrada.",
-        paragraphs: [
-          "A veces una película no se recuerda por su trama sino por el ritmo de tres planos seguidos.",
-          "Este espacio está pensado para guardar capturas, ideas cortas y cruces con lo que estoy escuchando o viviendo."
-        ],
-        youtubeId: ""
-      },
-      {
-        id: "post-02",
-        title: "Notas de madrugada sin algoritmo",
-        category: "diario",
-        date: "2026-12-20",
-        cover: "https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg",
-        excerpt: "Separar el cuaderno personal del trabajo técnico cambia por completo cómo escribes.",
-        paragraphs: [
-          "Tener un rincón oscuro y propio quita la presión de sonar como un portafolio.",
-          "Aquí entran tanto cierres de temporada como reflexiones que no necesitan conclusión."
-        ],
-        youtubeId: ""
+    let posts = [];
+    let currentCat = "all";
+    const editionEl = document.getElementById("edition");
+    const reader = document.getElementById("reader");
+
+    async function loadPosts() {
+      const res = await fetch("./posts.json");
+      posts = await res.json();
+      render();
+    }
+
+    function render() {
+      const list = currentCat === "all" ? posts : posts.filter(p => p.category === currentCat);
+      if (!list.length) {
+        editionEl.innerHTML = "<p>Sin notas en esta sección todavía.</p>";
+        return;
       }
-    ];
-
-    const grid = document.getElementById("posts-grid");
-    const modal = document.getElementById("reader-modal");
-    const readerBody = document.getElementById("reader-body");
-    const readerMeta = document.getElementById("reader-meta");
-    const closeBtn = document.getElementById("close-reader");
-    const filterButtons = document.querySelectorAll(".filter-btn");
-
-    function renderPosts(filter = "all") {
-      const visible = filter === "all"
-        ? POSTS
-        : POSTS.filter((p) => p.category === filter);
-
-      grid.innerHTML = visible.map((post) => `
-        <article class="card">
-          <img class="card-cover" src="${post.cover}" alt="${post.title}" loading="lazy" />
-          <div class="card-body">
-            <div class="meta">
-              <span class="tag">${post.category}</span>
-              <span class="date">${post.date}</span>
-            </div>
-            <h2>${post.title}</h2>
-            <p>${post.excerpt}</p>
-            <button class="read-btn" data-id="${post.id}">Leer entrada</button>
-          </div>
+      const [lead, ...rest] = list;
+      editionEl.innerHTML = `
+        <article class="lead-story">
+          <img src="${lead.cover}" alt="${lead.title}" />
+          <div class="caption">${lead.caption || ""}</div>
+          <div class="brief-meta">${lead.edition || ""} · ${lead.category.toUpperCase()} · ${lead.date}</div>
+          <h2>${lead.title}</h2>
+          <p class="standfirst">${lead.standfirst || ""}</p>
+          <div class="columns">${lead.paragraphs.map(t => `<p>${t}</p>`).join("")}</div>
+          ${lead.youtubeId ? `<div class="video-box" style="margin-top:16px"><iframe src="https://www.youtube-nocookie.com/embed/${lead.youtubeId}" allowfullscreen></iframe></div>` : ""}
         </article>
-      `).join("");
-
-      grid.querySelectorAll(".read-btn").forEach((btn) => {
-        btn.addEventListener("click", () => openPost(btn.dataset.id));
-      });
-    }
-
-    function openPost(id) {
-      const post = POSTS.find((p) => p.id === id);
-      if (!post) return;
-
-      readerMeta.textContent = `${post.category.toUpperCase()} · ${post.date}`;
-      const videoHtml = post.youtubeId
-        ? `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${post.youtubeId}" title="${post.title}" allowfullscreen></iframe></div>`
-        : "";
-
-      readerBody.innerHTML = `
-        <h2>${post.title}</h2>
-        <img src="${post.cover}" alt="${post.title}" />
-        ${post.paragraphs.map((text) => `<p>${text}</p>`).join("")}
-        ${videoHtml}
+        <aside class="side-column">
+          ${rest.map(p => `
+            <article class="brief">
+              <div class="brief-meta">${p.edition || ""} · ${p.category.toUpperCase()} · ${p.date}</div>
+              <h3>${p.title}</h3>
+              <p>${p.standfirst || p.paragraphs[0] || ""}</p>
+              <button class="open-btn" data-id="${p.id}">Leer nota</button>
+            </article>
+          `).join("")}
+        </aside>
       `;
-      modal.showModal();
+      editionEl.querySelectorAll(".open-btn").forEach(b => b.addEventListener("click", () => openNote(b.dataset.id)));
     }
 
-    closeBtn.addEventListener("click", () => modal.close());
-    modal.addEventListener("click", (e) => {
-      if (e.target === modal) modal.close();
-    });
+    function openNote(id) {
+      const p = posts.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("reader-kicker").textContent = `${p.category.toUpperCase()} · ${p.date}`;
+      document.getElementById("reader-body").innerHTML = `
+        <h2>${p.title}</h2>
+        <img src="${p.cover}" alt="${p.title}" />
+        ${p.paragraphs.map(t => `<p>${t}</p>`).join("")}
+        ${p.youtubeId ? `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtubeId}" allowfullscreen></iframe></div>` : ""}
+      `;
+      reader.showModal();
+    }
 
-    filterButtons.forEach((btn) => {
+    document.querySelectorAll(".nav button").forEach(btn => {
       btn.addEventListener("click", () => {
-        filterButtons.forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        renderPosts(btn.dataset.filter);
+        currentCat = btn.dataset.cat;
+        render();
       });
     });
 
-    function updateClock() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      document.getElementById("clock").textContent = `TIME // ${hh}:${mm}`;
-    }
-
-    updateClock();
-    setInterval(updateClock, 30000);
-    renderPosts();
+    document.getElementById("close-reader").addEventListener("click", () => reader.close());
+    reader.addEventListener("click", e => { if (e.target === reader) reader.close(); });
+    loadPosts();
   </script>
 </body>
 </html>
