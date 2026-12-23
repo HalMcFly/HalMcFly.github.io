@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-23-encuadres",
+  "edition": "ED. 01",
+  "category": "cine",
+  "subtag": "ensayo",
+  "date": "2026-12-23",
+  "title": "El peso del encuadre cuando sobra el diálogo",
+  "standfirst": "Reseña larga con capturas intercaladas, citas y referencias.",
+  "cover": "https://res.cloudinary.com/demo/image/upload/sample.jpg",
+  "caption": "Plano de apertura · Cloudinary",
+  "blocks": [
+    { "type": "p", "text": "Primer párrafo de la reseña." },
+    {
+      "type": "img",
+      "src": "https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg",
+      "caption": "Encuadre lateral",
+      "layout": "float-right"
+    },
+    { "type": "quote", "text": "Una frase que quieras destacar.", "cite": "Nota propia" },
+    {
+      "type": "gallery",
+      "items": [
+        { "src": "https://res.cloudinary.com/demo/image/upload/cld-sample-3.jpg", "caption": "Detalle A" },
+        { "src": "https://res.cloudinary.com/demo/image/upload/cld-sample-4.jpg", "caption": "Detalle B" }
+      ]
+    },
+    { "type": "link", "label": "Ficha o referencia", "url": "https://example.com", "note": "Contexto extra." },
+    { "type": "video", "youtubeId": "" }
+  ]
+}
