@@ -291,10 +291,10 @@
         subtag: "ensayo",
         date: "2026-12-23",
         title: "El peso del encuadre cuando sobra el diálogo",
-        standfirst: "Reseña de respaldo hasta que cargues posts/index.json.",
+        standfirst: "Reseña de respaldo hasta que cargue posts/index.json.",
         cover: "https://res.cloudinary.com/demo/image/upload/sample.jpg",
         caption: "Plano de apertura · Cloudinary",
-        blocks: [{ type: "p", text: "Crea posts/index.json y tu primer archivo dentro de posts/ para publicar por separado." }]
+        blocks: [{ type: "p", text: "Verifica que posts/index.json y los archivos de posts/ estén guardados." }]
       }
     ];
 
@@ -341,7 +341,7 @@
         document.getElementById("source-note").textContent = `Fuente: posts/index.json (${posts.length} reseñas) · Media en Cloudinary`;
       } catch {
         posts = sortDesc(FALLBACK_POSTS);
-        document.getElementById("source-note").textContent = "Respaldo local activo (crea posts/index.json para cargar archivos separados)";
+        document.getElementById("source-note").textContent = "Respaldo local activo (revisa rutas en posts/index.json)";
       }
 
       if (posts[0]?.date) document.getElementById("edition-date").textContent = `ÚLTIMA: ${posts[0].date}`;
