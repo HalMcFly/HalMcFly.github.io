@@ -1,6 +1,6 @@
 {
   "id": "2026-12-23-metal-gear-solid-1",
-  "edition": "ED. 01",
+  "edition": "ED. 02",
   "category": "videojuegos",
   "subtag": "",
   "date": "2026-12-23",
@@ -243,8 +243,9 @@
       "caption": "Al final, una parte de todos ellos quedó conmigo · HAL Archives"
     },
     {
-      "type": "p",
-      "text": "Nota aparte: Esto fue una retrospección de Hal."
+      "type": "quote",
+      "text": "Esto fue una retrospección de Hal.",
+      "cite": "HAL Archives"
     }
   ]
 }
