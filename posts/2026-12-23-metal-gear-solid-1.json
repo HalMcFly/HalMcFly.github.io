@@ -1,6 +1,6 @@
 {
   "id": "2026-12-23-metal-gear-solid-1",
-  "edition": "ED. 02",
+  "edition": "ED. 01",
   "category": "videojuegos",
   "subtag": "",
   "date": "2026-12-23",
@@ -116,7 +116,7 @@
     },
     {
       "type": "p",
-      "text": "El combate llevaba esa idea al límite porque Mantis anticipaba los inputs y obligaba a resolverlo fuera del menú: levantarse, desenchufar el cable del puerto 1 y pasarlo al puerto 2. Al caer, sin carcajadas de villano, se quitaba la máscara y dejaba una despedida triste, confesando el asco por la oscuridad leída en otras mentes y abriendo el paso junto a Meryl. Quedaba el silencio frente a la tele, con el mando en el segundo puerto y la certeza de haber presenciado algo irrepetible."
+      "text": "El combate llevaba esa idea al límite porque Mantis anticipaba los inputs y obligaba a resolverlo fuera del menú: levantarse, desenchufar el cable del puerto 1 y pasarlo al puerto 2. Al caer, sin carcajadas de villano, se quitaba la máscara y dejaba una despedida cruda y triste. Contaba que la primera mente que había leído en su vida fue la de su propio padre, y que adentro solo había encontrado odio y el deseo de matarlo por haber nacido. Abrumado por escuchar esos pensamientos de muerte dirigidos hacia él, terminó quemando todo su pueblo con su padre adentro. Antes de morir y abrirnos el paso junto a Meryl, le decía a Snake que ambos eran parecidos, una frase que recién terminaba de cerrar más adelante cuando se revelaba el motivo: los dos habían matado a sus propios padres, ambos cargaban con el parricidio. Quedaba el silencio frente a la tele, con el mando en el segundo puerto y la certeza de haber presenciado algo irrepetible."
     },
     {
       "type": "p",
@@ -144,7 +144,11 @@
     },
     {
       "type": "p",
-      "text": "Nota de edición: esta crónica entra en pausa por el momento. La infiltración en Shadow Moses sigue en desarrollo y pronto continuará desde el final del primer disco hasta el desenlace completo del segundo CD."
+      "text": "Después de bajar al Hind D ya me empezaba a acostumbrar a ese patrón del códec donde todos te repiten que lo que acabás de hacer es sobrehumano o directamente imposible. Me lo habían dicho frente al tanque, después con Psycho Mantis y ahora al derribar un helicóptero de combate a pie. Sin darme cuenta, esa insistencia hacía que de a poco me fuera metiendo en el papel y sintiendo parte de esa leyenda que todos veían en Snake. Pero el respiro duraba poco: al bajar hacia el campo nevado abierto esperaba la revancha contra Sniper Wolf. Esta vez el escenario era hostil de verdad, con una visibilidad pésima bajo la ventisca donde ella podía verme mucho antes de que yo lograra ubicarla. El duelo de francotiradores volvía a exigir nervios de acero, y aunque terminaba ganando, lo que venía después me pegaba fuerte."
+    },
+    {
+      "type": "p",
+      "text": "Su muerte fue una de las que más me afectó en todo el juego. En el final, escuchando su historia y viendo cómo la quería Otacon, la pelea dejaba de ser una victoria para volverse una pérdida seca. Contaba que era kurda, que había crecido rodeada de guerra y que le habían enseñado que la caza consiste en esperar con paciencia hasta que caiga la presa. Hablaba de Saladino, como ella llamaba a Big Boss, el hombre que la había rescatado, y explicaba que los únicos en los que podía confiar eran sus lobos, su verdadera familia. Con Otacon llorando al lado y esa música triste tapando la nieve, se terminaba de confirmar algo distinto: acá no había satisfacción al derrotar a un jefe, sino una sensación extraña y pesada. En ese equilibrio entre una jugabilidad impecable, desafíos reales, secretos y enemigos con historia propia estaba lo que hizo famoso a este juego como uno de los primeros en darle el mismo peso al relato que a los controles, logrando literalmente la sensación de estar jugando una película, algo que con el tiempo se volvería el sello inconfundible de Kojima."
     },
     {
       "type": "img",
@@ -152,9 +156,21 @@
       "caption": "Junto a Snake peleando contra Sniper Wolf en el campo nevado · HAL Archives"
     },
     {
+      "type": "p",
+      "text": "Apenas cruzaba la puerta siguiente ocurría algo que nunca me había pasado hasta ese momento: la pantalla se iba a negro y aparecía el cartel pidiendo insertar el disco 2. Vivido de chico, ese instante daba un miedo muy particular. Abrir la tapa de la PlayStation con el juego corriendo, sacar el primer disco y poner el segundo me llenaba de dudas de que algo fallara, de que no se hubiera guardado bien o de que el CD viniera dañado y se cortara todo ahí. Cuando la consola lo leía sin problemas y la historia retomaba como si nada, la sensación de estar frente a algo enorme se multiplicaba."
+    },
+    {
+      "type": "p",
+      "text": "El segundo disco abría el mapa hacia sectores completamente distintos entre sí, pasando de zonas de fundición y calor extremo a depósitos helados, conectados por esos ascensores industriales enormes tipo hangar. Justo en esos descensos empezaba a instalarse otro tipo de tensión: la paranoia dentro del propio equipo. Master Miller llamaba para sembrar la sospecha de que Naomi podía ser una espía, y aunque el coronel Campbell lo escuchaba con cautela, decidía investigar por las dudas. Al confirmarse que Naomi efectivamente había estado enviando señales codificadas sin que supiéramos hacia quién, el piso se movía de nuevo. Encima Master también dejaba caer dudas sobre el propio Campbell y los secretos que ocultaba. Entre tanta traición posible, la cabeza se llenaba de preguntas: si Naomi nos traicionó, para quién trabajaba en realidad, y si Campbell era de verdad quien manejaba la operación. Pero había un detalle más que empezaba a hacer ruido: Master Miller ya no sonaba como el mentor sereno del principio; ahora se notaba demasiado insistente, con una urgencia que llamaba la atención."
+    },
+    {
       "type": "img",
       "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039222/Gemini_Generated_Image_d5f19e9559d697d4_2.jpg",
       "caption": "Bajando por el ascensor del hangar charlando con Master Miller sobre Naomi · HAL Archives"
+    },
+    {
+      "type": "p",
+      "text": "Nota de edición: esta crónica entra en pausa por el momento. La infiltración en Shadow Moses sigue en desarrollo y pronto continuará desde el enfrentamiento con Vulcan Raven hasta el desenlace completo del segundo CD."
     },
     {
       "type": "img",
