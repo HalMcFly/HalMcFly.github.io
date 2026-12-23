@@ -290,12 +290,13 @@
     async function loadManifest() {
       try {
         const res = await fetch("./posts/index.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(`index.json -> HTTP ${res.status}`);
         const paths = await res.json();
         const loaded = await Promise.all(
           paths.map(async (path) => {
-            const r = await fetch(path.startsWith("./") || path.startsWith("http") ? path : `./${path}`, {
-              cache: "no-store"
-            });
+            const url = path.startsWith("./") || path.startsWith("http") ? path : `./${path}`;
+            const r = await fetch(url, { cache: "no-store" });
+            if (!r.ok) throw new Error(`${path} -> HTTP ${r.status}`);
             const data = await r.json();
             return { ...data, _path: path };
           })
@@ -303,7 +304,7 @@
         posts = loaded;
         route();
       } catch (err) {
-        app.innerHTML = `<p>No se pudo cargar el manifiesto de entradas.</p>`;
+        app.innerHTML = `<p>Error al cargar: <code>${escapeHtml(err.message)}</code></p>`;
         console.error(err);
       }
     }
@@ -350,8 +351,7 @@
       app.querySelectorAll(".post-card__tag").forEach((tagEl) => {
         tagEl.addEventListener("click", (e) => {
           e.stopPropagation();
-          const tag = tagEl.dataset.tag;
-          setFilter(tag);
+          setFilter(tagEl.dataset.tag);
         });
       });
     }
@@ -438,8 +438,7 @@
     function route() {
       const hash = location.hash || "";
       if (hash.startsWith("#post/")) {
-        const id = decodeURIComponent(hash.slice(6));
-        renderPost(id);
+        renderPost(decodeURIComponent(hash.slice(6)));
       } else {
         renderList();
       }
