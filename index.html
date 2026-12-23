@@ -3,35 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SUPLEMENTO // ARCHIVO NOCTURNO</title>
+  <title>HAL ARCHIVES // SUPLEMENTO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Press+Start+2P&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0e1312;
-      --paper: #141c1a;
+      --bg: #0c1110;
+      --paper: rgba(20, 28, 26, 0.93);
+      --paper-alt: rgba(24, 34, 32, 0.95);
       --ink: #dde6e0;
       --muted: #98aba3;
       --rule: #2b3a36;
       --mg: #689f7a;
       --amber: #e09f3e;
+      --px-y: 0px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background: var(--bg);
       color: var(--ink);
       font-family: "Newsreader", Georgia, serif;
       line-height: 1.65;
-      padding: 24px 16px 72px;
+      padding: 24px 16px 80px;
+      position: relative;
+      overflow-x: hidden;
     }
-    .sheet { max-width: 1040px; margin: 0 auto; }
+
+    .parallax-layer {
+      position: fixed;
+      inset: -140px 0;
+      pointer-events: none;
+      z-index: 0;
+      image-rendering: pixelated;
+      will-change: transform;
+    }
+
+    .layer-grid {
+      opacity: 0.16;
+      background-image:
+        linear-gradient(to right, rgba(104, 159, 122, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(104, 159, 122, 0.22) 1px, transparent 1px);
+      background-size: 32px 32px;
+      transform: translate3d(0, calc(var(--px-y) * -0.18), 0);
+    }
+
+    .layer-amber {
+      opacity: 0.14;
+      background-image: radial-gradient(rgba(224, 159, 62, 0.55) 1px, transparent 1px);
+      background-size: 16px 16px;
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 55%, transparent 100%);
+      transform: translate3d(0, calc(var(--px-y) * -0.35), 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .parallax-layer { transform: none !important; }
+    }
+
+    .sheet {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
     .masthead {
+      background: var(--paper);
       border-top: 3px solid var(--ink);
       border-bottom: 1px solid var(--rule);
-      padding: 14px 0 18px;
-      margin-bottom: 24px;
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule);
+      padding: 16px 18px 20px;
+      margin-bottom: 18px;
     }
+
     .kicker-row {
       display: flex;
       justify-content: space-between;
@@ -40,51 +87,97 @@
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
       color: var(--muted);
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
+
     .kicker-row .amber { color: var(--amber); }
+
     .masthead h1 {
       font-family: "Press Start 2P", monospace;
-      font-size: clamp(15px, 2.8vw, 22px);
+      font-size: clamp(16px, 3vw, 24px);
       line-height: 1.5;
       text-align: center;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
-    .nav {
+
+    .nav, .subnav {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 14px;
     }
-    .nav button {
+
+    .subnav { margin-top: 10px; }
+
+    .nav button, .subnav button {
       background: transparent;
       color: var(--muted);
       border: 1px solid var(--rule);
-      padding: 5px 12px;
+      padding: 6px 11px;
       font-family: "IBM Plex Mono", monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
     }
+
     .nav button.active, .nav button:hover {
       color: var(--bg);
       background: var(--mg);
       border-color: var(--mg);
     }
+
+    .subnav button.active, .subnav button:hover {
+      color: var(--bg);
+      background: var(--amber);
+      border-color: var(--amber);
+    }
+
+    .latest-strip {
+      background: var(--paper-alt);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--mg);
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+    }
+
+    .latest-label { color: var(--amber); font-weight: 500; }
+    .latest-links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+
+    .latest-link {
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .latest-link:hover { color: var(--mg); }
+
     .edition-grid {
       display: grid;
       grid-template-columns: 1.65fr 1fr;
-      gap: 28px;
+      gap: 26px;
       align-items: start;
     }
-    @media (max-width: 820px) {
-      .edition-grid { grid-template-columns: 1fr; }
-    }
+
+    @media (max-width: 840px) { .edition-grid { grid-template-columns: 1fr; } }
+
     .lead-story {
       background: var(--paper);
       border: 1px solid var(--rule);
       padding: 20px;
     }
+
     .lead-story img {
       width: 100%;
       aspect-ratio: 16 / 10;
@@ -92,18 +185,23 @@
       border: 1px solid var(--rule);
       margin-bottom: 10px;
     }
+
     .caption {
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
       color: var(--muted);
       margin-bottom: 14px;
     }
-    .lead-story h2 { font-size: clamp(24px, 3.4vw, 34px); line-height: 1.18; margin-bottom: 10px; }
+
+    .lead-story h2 { font-size: clamp(24px, 3.3vw, 34px); line-height: 1.18; margin-bottom: 10px; }
     .standfirst { font-style: italic; color: var(--muted); font-size: 18px; margin-bottom: 14px; }
+
     .columns { column-count: 2; column-gap: 22px; font-size: 16px; }
     @media (max-width: 640px) { .columns { column-count: 1; } }
     .columns p { margin-bottom: 12px; text-indent: 1.2em; }
+
     .side-column { display: flex; flex-direction: column; gap: 16px; }
+
     .brief {
       background: var(--paper);
       border-left: 3px solid var(--amber);
@@ -112,14 +210,17 @@
       border-bottom: 1px solid var(--rule);
       padding: 14px 16px;
     }
+
     .brief-meta {
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
       color: var(--amber);
       margin-bottom: 6px;
     }
+
     .brief h3 { font-size: 19px; line-height: 1.25; margin-bottom: 6px; }
     .brief p { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+
     .open-btn {
       background: transparent;
       color: var(--mg);
@@ -129,47 +230,75 @@
       font-size: 11.5px;
       cursor: pointer;
     }
+
     .open-btn:hover { background: var(--mg); color: var(--bg); }
+
     dialog.reader {
-      width: min(720px, 94vw);
+      width: min(740px, 94vw);
       margin: auto;
-      background: var(--paper);
+      background: #141c1a;
       color: var(--ink);
       border: 1px solid var(--mg);
       padding: 0;
     }
+
     dialog::backdrop { background: rgba(5, 8, 7, 0.85); }
+
     .reader-top {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       padding: 12px 16px;
       border-bottom: 1px solid var(--rule);
       font-family: "IBM Plex Mono", monospace;
       font-size: 12px;
     }
+
     .reader-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
     .reader-body img { width: 100%; max-height: 400px; object-fit: cover; }
     .reader-body p { font-size: 18px; }
     .video-box { aspect-ratio: 16 / 9; border: 1px solid var(--rule); }
     .video-box iframe { width: 100%; height: 100%; border: 0; }
+    .source-note {
+      margin-top: 24px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
   </style>
 </head>
 <body>
+  <div class="parallax-layer layer-grid" aria-hidden="true"></div>
+  <div class="parallax-layer layer-amber" aria-hidden="true"></div>
+
   <div class="sheet">
     <header class="masthead">
       <div class="kicker-row">
-        <span>CODEC // SUPLEMENTO PERSONAL</span>
-        <span class="amber" id="edition-date">2026-12-23</span>
+        <span>CODEC // HAL ARCHIVES</span>
+        <span class="amber" id="edition-date">EDICIÓN ACTUAL</span>
       </div>
-      <h1>ARCHIVO NOCTURNO</h1>
-      <nav class="nav">
+      <h1>HAL ARCHIVES</h1>
+      <nav class="nav" aria-label="Secciones">
         <button class="active" data-cat="all">Portada</button>
         <button data-cat="cine">Cine</button>
         <button data-cat="series">Series</button>
+        <button data-cat="animacion">Animación</button>
+        <button data-cat="videojuegos">Videojuegos</button>
+        <button data-cat="lectura">Lectura</button>
+        <button data-cat="musica">Música</button>
         <button data-cat="diario">Diario</button>
       </nav>
+      <div class="subnav" id="subnav" hidden></div>
     </header>
+
+    <section class="latest-strip" aria-label="Últimas actualizaciones">
+      <span class="latest-label">ÚLTIMAS ACTUALIZACIONES:</span>
+      <div class="latest-links" id="latest-links"></div>
+    </section>
+
     <main class="edition-grid" id="edition"></main>
+    <p class="source-note" id="source-note"></p>
   </div>
 
   <dialog class="reader" id="reader">
@@ -181,72 +310,181 @@
   </dialog>
 
   <script>
+    const SUBTAGS = {
+      animacion: ["anime", "cartoon", "corto"],
+      lectura: ["libro", "manga", "comic"],
+      musica: ["album", "ost", "sesion"]
+    };
+
+    const FALLBACK_POSTS = [
+      {
+        id: "hal-01",
+        edition: "ED. 01",
+        category: "cine",
+        subtag: "ensayo",
+        date: "2026-12-23",
+        title: "Encuadres que sostienen una película",
+        standfirst: "Nota de apertura para probar el suplemento.",
+        cover: "https://res.cloudinary.com/demo/image/upload/sample.jpg",
+        caption: "Captura de referencia · Cloudinary",
+        paragraphs: [
+          "Cuando una película confía en el ritmo y en la luz, el espectador deja de esperar explicaciones.",
+          "Este bloque sirve como nota principal de la edición."
+        ],
+        youtubeId: ""
+      },
+      {
+        id: "hal-02",
+        edition: "ED. 02",
+        category: "musica",
+        subtag: "album",
+        date: "2026-12-22",
+        title: "Discos para escuchar de noche",
+        standfirst: "Producción, transiciones y climas.",
+        cover: "https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg",
+        caption: "Archivo de referencia · Cloudinary",
+        paragraphs: ["Cuando un disco funciona como arco completo, el orden de pistas importa tanto como el sonido."],
+        youtubeId: ""
+      }
+    ];
+
     let posts = [];
     let currentCat = "all";
+    let currentSub = "all";
     const editionEl = document.getElementById("edition");
+    const subnavEl = document.getElementById("subnav");
+    const latestLinksEl = document.getElementById("latest-links");
     const reader = document.getElementById("reader");
 
+    function sortByDateDesc(list) {
+      return [...list].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    }
+
     async function loadPosts() {
-      const res = await fetch("./posts.json");
-      posts = await res.json();
+      try {
+        const res = await fetch("./posts.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("No posts.json");
+        const data = await res.json();
+        posts = Array.isArray(data) && data.length ? sortByDateDesc(data) : sortByDateDesc(FALLBACK_POSTS);
+        document.getElementById("source-note").textContent = "Fuente: posts.json · Media en Cloudinary";
+      } catch {
+        posts = sortByDateDesc(FALLBACK_POSTS);
+        document.getElementById("source-note").textContent = "Modo respaldo local (usa posts.json para ampliar sin tocar el HTML)";
+      }
+
+      if (posts[0]?.date) {
+        document.getElementById("edition-date").textContent = `ÚLTIMA: ${posts[0].date}`;
+      }
+      renderLatest();
+      renderSubnav();
       render();
     }
 
-    function render() {
-      const list = currentCat === "all" ? posts : posts.filter(p => p.category === currentCat);
-      if (!list.length) {
-        editionEl.innerHTML = "<p>Sin notas en esta sección todavía.</p>";
+    function renderSubnav() {
+      const tags = SUBTAGS[currentCat];
+      if (!tags) {
+        subnavEl.hidden = true;
+        subnavEl.innerHTML = "";
         return;
       }
+      subnavEl.hidden = false;
+      subnavEl.innerHTML = ["all", ...tags].map((tag) => `
+        <button class="${currentSub === tag ? "active" : ""}" data-sub="${tag}">
+          ${tag === "all" ? "Todo" : tag}
+        </button>
+      `).join("");
+      subnavEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentSub = btn.dataset.sub;
+          renderSubnav();
+          render();
+        });
+      });
+    }
+
+    function renderLatest() {
+      const topThree = posts.slice(0, 3);
+      latestLinksEl.innerHTML = topThree.map((p) => `
+        <button class="latest-link" data-id="${p.id}">[${p.category.toUpperCase()}] ${p.title}</button>
+      `).join("");
+      latestLinksEl.querySelectorAll(".latest-link").forEach((btn) => {
+        btn.addEventListener("click", () => openNote(btn.dataset.id));
+      });
+    }
+
+    function render() {
+      let list = currentCat === "all" ? posts : posts.filter((p) => p.category === currentCat);
+      if (currentSub !== "all") {
+        list = list.filter((p) => (p.subtag || "").toLowerCase() === currentSub);
+      }
+
+      if (!list.length) {
+        editionEl.innerHTML = "<p>Todavía no hay entradas en esta sección.</p>";
+        return;
+      }
+
       const [lead, ...rest] = list;
       editionEl.innerHTML = `
         <article class="lead-story">
           <img src="${lead.cover}" alt="${lead.title}" />
           <div class="caption">${lead.caption || ""}</div>
-          <div class="brief-meta">${lead.edition || ""} · ${lead.category.toUpperCase()} · ${lead.date}</div>
+          <div class="brief-meta">${lead.edition || ""} · ${lead.category.toUpperCase()}${lead.subtag ? " / " + lead.subtag.toUpperCase() : ""} · ${lead.date}</div>
           <h2>${lead.title}</h2>
           <p class="standfirst">${lead.standfirst || ""}</p>
-          <div class="columns">${lead.paragraphs.map(t => `<p>${t}</p>`).join("")}</div>
+          <div class="columns">${(lead.paragraphs || []).map((t) => `<p>${t}</p>`).join("")}</div>
           ${lead.youtubeId ? `<div class="video-box" style="margin-top:16px"><iframe src="https://www.youtube-nocookie.com/embed/${lead.youtubeId}" allowfullscreen></iframe></div>` : ""}
         </article>
         <aside class="side-column">
-          ${rest.map(p => `
+          ${rest.map((p) => `
             <article class="brief">
-              <div class="brief-meta">${p.edition || ""} · ${p.category.toUpperCase()} · ${p.date}</div>
+              <div class="brief-meta">${p.edition || ""} · ${p.category.toUpperCase()}${p.subtag ? " / " + p.subtag.toUpperCase() : ""} · ${p.date}</div>
               <h3>${p.title}</h3>
-              <p>${p.standfirst || p.paragraphs[0] || ""}</p>
+              <p>${p.standfirst || (p.paragraphs && p.paragraphs[0]) || ""}</p>
               <button class="open-btn" data-id="${p.id}">Leer nota</button>
             </article>
           `).join("")}
         </aside>
       `;
-      editionEl.querySelectorAll(".open-btn").forEach(b => b.addEventListener("click", () => openNote(b.dataset.id)));
+
+      editionEl.querySelectorAll(".open-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openNote(btn.dataset.id));
+      });
     }
 
     function openNote(id) {
-      const p = posts.find(x => x.id === id);
+      const p = posts.find((x) => x.id === id);
       if (!p) return;
       document.getElementById("reader-kicker").textContent = `${p.category.toUpperCase()} · ${p.date}`;
       document.getElementById("reader-body").innerHTML = `
         <h2>${p.title}</h2>
         <img src="${p.cover}" alt="${p.title}" />
-        ${p.paragraphs.map(t => `<p>${t}</p>`).join("")}
+        ${(p.paragraphs || []).map((t) => `<p>${t}</p>`).join("")}
         ${p.youtubeId ? `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtubeId}" allowfullscreen></iframe></div>` : ""}
       `;
       reader.showModal();
     }
 
-    document.querySelectorAll(".nav button").forEach(btn => {
+    document.querySelectorAll(".nav button").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         currentCat = btn.dataset.cat;
+        currentSub = "all";
+        renderSubnav();
         render();
       });
     });
 
     document.getElementById("close-reader").addEventListener("click", () => reader.close());
-    reader.addEventListener("click", e => { if (e.target === reader) reader.close(); });
+    reader.addEventListener("click", (e) => { if (e.target === reader) reader.close(); });
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducedMotion) {
+      window.addEventListener("scroll", () => {
+        document.documentElement.style.setProperty("--px-y", `${window.scrollY}px`);
+      }, { passive: true });
+    }
+
     loadPosts();
   </script>
 </body>
