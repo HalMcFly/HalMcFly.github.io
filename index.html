@@ -10,8 +10,8 @@
   <style>
     :root {
       --bg: #0c1110;
-      --paper: rgba(20, 28, 26, 0.93);
-      --paper-alt: rgba(24, 34, 32, 0.95);
+      --paper: rgba(20, 28, 26, 0.94);
+      --paper-alt: rgba(24, 34, 32, 0.96);
       --ink: #dde6e0;
       --muted: #98aba3;
       --rule: #2b3a36;
@@ -26,8 +26,8 @@
       background: var(--bg);
       color: var(--ink);
       font-family: "Newsreader", Georgia, serif;
-      line-height: 1.65;
-      padding: 24px 16px 80px;
+      line-height: 1.72;
+      padding: 24px 16px 88px;
       position: relative;
       overflow-x: hidden;
     }
@@ -62,12 +62,7 @@
       .parallax-layer { transform: none !important; }
     }
 
-    .sheet {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .sheet { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; }
 
     .masthead {
       background: var(--paper);
@@ -161,8 +156,6 @@
       cursor: pointer;
     }
 
-    .latest-link:hover { color: var(--mg); }
-
     .edition-grid {
       display: grid;
       grid-template-columns: 1.65fr 1fr;
@@ -172,11 +165,12 @@
 
     @media (max-width: 840px) { .edition-grid { grid-template-columns: 1fr; } }
 
-    .lead-story {
+    .lead-story, .brief, .article-view {
       background: var(--paper);
       border: 1px solid var(--rule);
-      padding: 20px;
     }
+
+    .lead-story { padding: 20px; }
 
     .lead-story img {
       width: 100%;
@@ -193,24 +187,6 @@
       margin-bottom: 14px;
     }
 
-    .lead-story h2 { font-size: clamp(24px, 3.3vw, 34px); line-height: 1.18; margin-bottom: 10px; }
-    .standfirst { font-style: italic; color: var(--muted); font-size: 18px; margin-bottom: 14px; }
-
-    .columns { column-count: 2; column-gap: 22px; font-size: 16px; }
-    @media (max-width: 640px) { .columns { column-count: 1; } }
-    .columns p { margin-bottom: 12px; text-indent: 1.2em; }
-
-    .side-column { display: flex; flex-direction: column; gap: 16px; }
-
-    .brief {
-      background: var(--paper);
-      border-left: 3px solid var(--amber);
-      border-top: 1px solid var(--rule);
-      border-right: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      padding: 14px 16px;
-    }
-
     .brief-meta {
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
@@ -218,47 +194,103 @@
       margin-bottom: 6px;
     }
 
+    .lead-story h2 { font-size: clamp(24px, 3.3vw, 34px); line-height: 1.18; margin-bottom: 10px; }
+    .standfirst { font-style: italic; color: var(--muted); font-size: 18px; margin-bottom: 14px; }
+    .lead-excerpt { font-size: 16.5px; color: var(--ink); margin-bottom: 14px; }
+
+    .side-column { display: flex; flex-direction: column; gap: 16px; }
+    .brief { border-left: 3px solid var(--amber); padding: 14px 16px; }
     .brief h3 { font-size: 19px; line-height: 1.25; margin-bottom: 6px; }
     .brief p { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
 
-    .open-btn {
+    .btn {
       background: transparent;
       color: var(--mg);
       border: 1px solid var(--mg);
-      padding: 5px 10px;
+      padding: 6px 12px;
       font-family: "IBM Plex Mono", monospace;
       font-size: 11.5px;
       cursor: pointer;
     }
 
-    .open-btn:hover { background: var(--mg); color: var(--bg); }
+    .btn:hover { background: var(--mg); color: var(--bg); }
 
-    dialog.reader {
-      width: min(740px, 94vw);
-      margin: auto;
-      background: #141c1a;
-      color: var(--ink);
-      border: 1px solid var(--mg);
-      padding: 0;
+    /* Vista de reseña larga */
+    .article-view {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px clamp(18px, 4vw, 42px) 44px;
     }
 
-    dialog::backdrop { background: rgba(5, 8, 7, 0.85); }
-
-    .reader-top {
+    .article-toolbar {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--rule);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--rule);
     }
 
-    .reader-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
-    .reader-body img { width: 100%; max-height: 400px; object-fit: cover; }
-    .reader-body p { font-size: 18px; }
-    .video-box { aspect-ratio: 16 / 9; border: 1px solid var(--rule); }
+    .article-view h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin-bottom: 10px; }
+    .article-view .hero-img { width: 100%; max-height: 460px; object-fit: cover; border: 1px solid var(--rule); margin: 14px 0 8px; }
+    .article-view p { font-size: 19px; margin-bottom: 16px; }
+
+    .article-view blockquote {
+      border-left: 3px solid var(--amber);
+      padding: 6px 0 6px 18px;
+      margin: 22px 0;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .article-view blockquote footer {
+      font-family: "IBM Plex Mono", monospace;
+      font-style: normal;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .article-figure { margin: 24px 0; }
+    .article-figure img { width: 100%; max-height: 480px; object-fit: cover; border: 1px solid var(--rule); display: block; }
+    .article-figure.float-left, .article-figure.float-right { max-width: 340px; }
+    .article-figure.float-left { float: left; margin: 4px 22px 14px 0; }
+    .article-figure.float-right { float: right; margin: 4px 0 14px 22px; }
+    @media (max-width: 680px) {
+      .article-figure.float-left, .article-figure.float-right { float: none; max-width: 100%; margin: 20px 0; }
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+      clear: both;
+    }
+
+    .gallery figure { margin: 0; }
+    .gallery img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--rule); display: block; }
+
+    .ref-card {
+      clear: both;
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--mg);
+      background: var(--paper-alt);
+      padding: 12px 16px;
+      margin: 20px 0;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12.5px;
+    }
+
+    .ref-card a { color: var(--amber); word-break: break-word; }
+    .ref-card p { font-family: "Newsreader", Georgia, serif; font-size: 16px; color: var(--muted); margin: 6px 0 0; }
+
+    .video-box { clear: both; aspect-ratio: 16 / 9; border: 1px solid var(--rule); margin: 22px 0; }
     .video-box iframe { width: 100%; height: 100%; border: 0; }
+    .clearfix::after { content: ""; display: block; clear: both; }
+
     .source-note {
       margin-top: 24px;
       font-family: "IBM Plex Mono", monospace;
@@ -297,17 +329,9 @@
       <div class="latest-links" id="latest-links"></div>
     </section>
 
-    <main class="edition-grid" id="edition"></main>
+    <main id="app"></main>
     <p class="source-note" id="source-note"></p>
   </div>
-
-  <dialog class="reader" id="reader">
-    <div class="reader-top">
-      <span id="reader-kicker">NOTA</span>
-      <button class="open-btn" id="close-reader">Cerrar</button>
-    </div>
-    <div class="reader-body" id="reader-body"></div>
-  </dialog>
 
   <script>
     const SUBTAGS = {
@@ -323,145 +347,164 @@
         category: "cine",
         subtag: "ensayo",
         date: "2026-12-23",
-        title: "Encuadres que sostienen una película",
-        standfirst: "Nota de apertura para probar el suplemento.",
+        title: "El peso del encuadre cuando sobra el diálogo",
+        standfirst: "Primera reseña larga con varias fotos, citas y enlaces.",
         cover: "https://res.cloudinary.com/demo/image/upload/sample.jpg",
-        caption: "Captura de referencia · Cloudinary",
-        paragraphs: [
-          "Cuando una película confía en el ritmo y en la luz, el espectador deja de esperar explicaciones.",
-          "Este bloque sirve como nota principal de la edición."
-        ],
-        youtubeId: ""
-      },
-      {
-        id: "hal-02",
-        edition: "ED. 02",
-        category: "musica",
-        subtag: "album",
-        date: "2026-12-22",
-        title: "Discos para escuchar de noche",
-        standfirst: "Producción, transiciones y climas.",
-        cover: "https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg",
-        caption: "Archivo de referencia · Cloudinary",
-        paragraphs: ["Cuando un disco funciona como arco completo, el orden de pistas importa tanto como el sonido."],
-        youtubeId: ""
+        caption: "Plano de apertura · Cloudinary",
+        blocks: [
+          { type: "p", text: "Empieza aquí tu análisis largo sin límite de párrafos." },
+          { type: "img", src: "https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg", caption: "Encuadre lateral de prueba", layout: "float-right" },
+          { type: "p", text: "Al usar layout float-left o float-right, el texto fluye alrededor de la foto como en una revista." },
+          { type: "quote", text: "Una frase clave de la obra o de tu propia nota.", cite: "HAL Archives" },
+          {
+            type: "gallery",
+            items: [
+              { src: "https://res.cloudinary.com/demo/image/upload/cld-sample-3.jpg", caption: "Captura 1" },
+              { src: "https://res.cloudinary.com/demo/image/upload/cld-sample-4.jpg", caption: "Captura 2" }
+            ]
+          },
+          { type: "link", label: "Referencia externa", url: "https://example.com", note: "Enlace útil para profundizar." },
+          { type: "video", youtubeId: "" }
+        ]
       }
     ];
 
     let posts = [];
     let currentCat = "all";
     let currentSub = "all";
-    const editionEl = document.getElementById("edition");
+    const appEl = document.getElementById("app");
     const subnavEl = document.getElementById("subnav");
     const latestLinksEl = document.getElementById("latest-links");
-    const reader = document.getElementById("reader");
 
-    function sortByDateDesc(list) {
-      return [...list].sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    }
+    const sortDesc = (list) => [...list].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
     async function loadPosts() {
       try {
         const res = await fetch("./posts.json", { cache: "no-store" });
         if (!res.ok) throw new Error("No posts.json");
         const data = await res.json();
-        posts = Array.isArray(data) && data.length ? sortByDateDesc(data) : sortByDateDesc(FALLBACK_POSTS);
+        posts = Array.isArray(data) && data.length ? sortDesc(data) : sortDesc(FALLBACK_POSTS);
         document.getElementById("source-note").textContent = "Fuente: posts.json · Media en Cloudinary";
       } catch {
-        posts = sortByDateDesc(FALLBACK_POSTS);
-        document.getElementById("source-note").textContent = "Modo respaldo local (usa posts.json para ampliar sin tocar el HTML)";
+        posts = sortDesc(FALLBACK_POSTS);
+        document.getElementById("source-note").textContent = "Respaldo local activo (usa posts.json para agregar reseñas)";
       }
-
-      if (posts[0]?.date) {
-        document.getElementById("edition-date").textContent = `ÚLTIMA: ${posts[0].date}`;
-      }
+      if (posts[0]?.date) document.getElementById("edition-date").textContent = `ÚLTIMA: ${posts[0].date}`;
       renderLatest();
-      renderSubnav();
-      render();
+      route();
+    }
+
+    function renderLatest() {
+      latestLinksEl.innerHTML = posts.slice(0, 3).map((p) => `
+        <button class="latest-link" data-open="${p.id}">[${p.category.toUpperCase()}] ${p.title}</button>
+      `).join("");
+      latestLinksEl.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => { location.hash = `#post/${btn.dataset.open}`; });
+      });
     }
 
     function renderSubnav() {
       const tags = SUBTAGS[currentCat];
-      if (!tags) {
-        subnavEl.hidden = true;
-        subnavEl.innerHTML = "";
-        return;
-      }
+      if (!tags) { subnavEl.hidden = true; subnavEl.innerHTML = ""; return; }
       subnavEl.hidden = false;
-      subnavEl.innerHTML = ["all", ...tags].map((tag) => `
-        <button class="${currentSub === tag ? "active" : ""}" data-sub="${tag}">
-          ${tag === "all" ? "Todo" : tag}
-        </button>
+      subnavEl.innerHTML = ["all", ...tags].map((t) => `
+        <button class="${currentSub === t ? "active" : ""}" data-sub="${t}">${t === "all" ? "Todo" : t}</button>
       `).join("");
-      subnavEl.querySelectorAll("button").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          currentSub = btn.dataset.sub;
-          renderSubnav();
-          render();
-        });
+      subnavEl.querySelectorAll("[data-sub]").forEach((btn) => {
+        btn.addEventListener("click", () => { currentSub = btn.dataset.sub; renderSubnav(); renderEdition(); });
       });
     }
 
-    function renderLatest() {
-      const topThree = posts.slice(0, 3);
-      latestLinksEl.innerHTML = topThree.map((p) => `
-        <button class="latest-link" data-id="${p.id}">[${p.category.toUpperCase()}] ${p.title}</button>
-      `).join("");
-      latestLinksEl.querySelectorAll(".latest-link").forEach((btn) => {
-        btn.addEventListener("click", () => openNote(btn.dataset.id));
+    function renderBlocks(post) {
+      if (Array.isArray(post.blocks) && post.blocks.length) {
+        return post.blocks.map((b) => {
+          if (b.type === "p") return `<p>${b.text}</p>`;
+          if (b.type === "quote") return `<blockquote>${b.text}${b.cite ? `<footer>— ${b.cite}</footer>` : ""}</blockquote>`;
+          if (b.type === "img") {
+            const cls = b.layout === "float-left" || b.layout === "float-right" ? `article-figure ${b.layout}` : "article-figure";
+            return `<figure class="${cls}"><img src="${b.src}" alt="${b.caption || post.title}" loading="lazy" />${b.caption ? `<figcaption class="caption">${b.caption}</figcaption>` : ""}</figure>`;
+          }
+          if (b.type === "gallery") {
+            const items = (b.items || []).map((it) => `<figure><img src="${it.src}" alt="${it.caption || ""}" loading="lazy" />${it.caption ? `<figcaption class="caption">${it.caption}</figcaption>` : ""}</figure>`).join("");
+            return `<div class="gallery">${items}</div>`;
+          }
+          if (b.type === "link") {
+            return `<div class="ref-card"><a href="${b.url}" target="_blank" rel="noopener noreferrer">${b.label || b.url} ↗</a>${b.note ? `<p>${b.note}</p>` : ""}</div>`;
+          }
+          if (b.type === "video" && b.youtubeId) {
+            return `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${b.youtubeId}" allowfullscreen></iframe></div>`;
+          }
+          return "";
+        }).join("");
+      }
+      return (post.paragraphs || []).map((t) => `<p>${t}</p>`).join("");
+    }
+
+    function renderArticle(post) {
+      appEl.innerHTML = `
+        <article class="article-view clearfix">
+          <div class="article-toolbar">
+            <button class="btn" id="back-home">← Volver a la portada</button>
+            <button class="btn" id="copy-link">Copiar enlace de reseña</button>
+          </div>
+          <div class="brief-meta">${post.edition || ""} · ${post.category.toUpperCase()}${post.subtag ? " / " + post.subtag.toUpperCase() : ""} · ${post.date}</div>
+          <h2>${post.title}</h2>
+          <p class="standfirst">${post.standfirst || ""}</p>
+          ${post.cover ? `<img class="hero-img" src="${post.cover}" alt="${post.title}" />` : ""}
+          ${post.caption ? `<div class="caption">${post.caption}</div>` : ""}
+          ${renderBlocks(post)}
+        </article>
+      `;
+      document.getElementById("back-home").addEventListener("click", () => { location.hash = ""; });
+      document.getElementById("copy-link").addEventListener("click", async (e) => {
+        try { await navigator.clipboard.writeText(location.href); e.target.textContent = "¡Copiado!"; }
+        catch { e.target.textContent = "Copia la URL arriba"; }
       });
     }
 
-    function render() {
+    function renderEdition() {
       let list = currentCat === "all" ? posts : posts.filter((p) => p.category === currentCat);
-      if (currentSub !== "all") {
-        list = list.filter((p) => (p.subtag || "").toLowerCase() === currentSub);
-      }
-
-      if (!list.length) {
-        editionEl.innerHTML = "<p>Todavía no hay entradas en esta sección.</p>";
-        return;
-      }
+      if (currentSub !== "all") list = list.filter((p) => (p.subtag || "").toLowerCase() === currentSub);
+      if (!list.length) { appEl.innerHTML = "<p>Todavía no hay reseñas en esta sección.</p>"; return; }
 
       const [lead, ...rest] = list;
-      editionEl.innerHTML = `
-        <article class="lead-story">
-          <img src="${lead.cover}" alt="${lead.title}" />
-          <div class="caption">${lead.caption || ""}</div>
-          <div class="brief-meta">${lead.edition || ""} · ${lead.category.toUpperCase()}${lead.subtag ? " / " + lead.subtag.toUpperCase() : ""} · ${lead.date}</div>
-          <h2>${lead.title}</h2>
-          <p class="standfirst">${lead.standfirst || ""}</p>
-          <div class="columns">${(lead.paragraphs || []).map((t) => `<p>${t}</p>`).join("")}</div>
-          ${lead.youtubeId ? `<div class="video-box" style="margin-top:16px"><iframe src="https://www.youtube-nocookie.com/embed/${lead.youtubeId}" allowfullscreen></iframe></div>` : ""}
-        </article>
-        <aside class="side-column">
-          ${rest.map((p) => `
-            <article class="brief">
-              <div class="brief-meta">${p.edition || ""} · ${p.category.toUpperCase()}${p.subtag ? " / " + p.subtag.toUpperCase() : ""} · ${p.date}</div>
-              <h3>${p.title}</h3>
-              <p>${p.standfirst || (p.paragraphs && p.paragraphs[0]) || ""}</p>
-              <button class="open-btn" data-id="${p.id}">Leer nota</button>
-            </article>
-          `).join("")}
-        </aside>
+      appEl.innerHTML = `
+        <div class="edition-grid">
+          <article class="lead-story">
+            <img src="${lead.cover}" alt="${lead.title}" />
+            <div class="caption">${lead.caption || ""}</div>
+            <div class="brief-meta">${lead.edition || ""} · ${lead.category.toUpperCase()}${lead.subtag ? " / " + lead.subtag.toUpperCase() : ""} · ${lead.date}</div>
+            <h2>${lead.title}</h2>
+            <p class="standfirst">${lead.standfirst || ""}</p>
+            <p class="lead-excerpt">${lead.blocks?.find((b) => b.type === "p")?.text || lead.paragraphs?.[0] || ""}</p>
+            <button class="btn" data-open="${lead.id}">Leer reseña completa →</button>
+          </article>
+          <aside class="side-column">
+            ${rest.map((p) => `
+              <article class="brief">
+                <div class="brief-meta">${p.edition || ""} · ${p.category.toUpperCase()}${p.subtag ? " / " + p.subtag.toUpperCase() : ""} · ${p.date}</div>
+                <h3>${p.title}</h3>
+                <p>${p.standfirst || ""}</p>
+                <button class="btn" data-open="${p.id}">Abrir reseña</button>
+              </article>
+            `).join("")}
+          </aside>
+        </div>
       `;
-
-      editionEl.querySelectorAll(".open-btn").forEach((btn) => {
-        btn.addEventListener("click", () => openNote(btn.dataset.id));
+      appEl.querySelectorAll("[data-open]").forEach((btn) => {
+        btn.addEventListener("click", () => { location.hash = `#post/${btn.dataset.open}`; });
       });
     }
 
-    function openNote(id) {
-      const p = posts.find((x) => x.id === id);
-      if (!p) return;
-      document.getElementById("reader-kicker").textContent = `${p.category.toUpperCase()} · ${p.date}`;
-      document.getElementById("reader-body").innerHTML = `
-        <h2>${p.title}</h2>
-        <img src="${p.cover}" alt="${p.title}" />
-        ${(p.paragraphs || []).map((t) => `<p>${t}</p>`).join("")}
-        ${p.youtubeId ? `<div class="video-box"><iframe src="https://www.youtube-nocookie.com/embed/${p.youtubeId}" allowfullscreen></iframe></div>` : ""}
-      `;
-      reader.showModal();
+    function route() {
+      const hash = location.hash || "";
+      if (hash.startsWith("#post/")) {
+        const id = hash.replace("#post/", "");
+        const post = posts.find((p) => p.id === id);
+        if (post) { subnavEl.hidden = true; renderArticle(post); window.scrollTo({ top: 0, behavior: "instant" }); return; }
+      }
+      renderSubnav();
+      renderEdition();
     }
 
     document.querySelectorAll(".nav button").forEach((btn) => {
@@ -470,21 +513,17 @@
         btn.classList.add("active");
         currentCat = btn.dataset.cat;
         currentSub = "all";
-        renderSubnav();
-        render();
+        if (location.hash) location.hash = "";
+        else { renderSubnav(); renderEdition(); }
       });
     });
 
-    document.getElementById("close-reader").addEventListener("click", () => reader.close());
-    reader.addEventListener("click", (e) => { if (e.target === reader) reader.close(); });
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reducedMotion) {
+    window.addEventListener("hashchange", route);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       window.addEventListener("scroll", () => {
         document.documentElement.style.setProperty("--px-y", `${window.scrollY}px`);
       }, { passive: true });
     }
-
     loadPosts();
   </script>
 </body>
