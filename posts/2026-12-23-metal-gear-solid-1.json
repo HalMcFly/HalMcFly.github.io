@@ -1,6 +1,6 @@
 {
   "id": "2026-12-23-metal-gear-solid-1",
-  "edition": "ED. 01",
+  "edition": "ED. 02",
   "category": "videojuegos",
   "subtag": "",
   "date": "2026-12-23",
@@ -18,13 +18,13 @@
       "text": "La experiencia se partió en dos desde el primer día: mirar desde el sillón mientras mi hermano avanzaba y, cuando tocaba agarrar el joystick, descubrir que el cuarto entero cambiaba de temperatura. Verlo jugar daba el margen para fijarse en detalles que de chico a veces se escapan, y jugarlo obligaba a sostener la respiración. Lejos de los grandes centros de lanzamiento, un disco así no caía como un evento de marketing sino como un hallazgo doméstico, casi un secreto de familia que se sentía adelantado a todo lo que nos rodeaba."
     },
     {
-      "type": "p",
-      "text": "La primera cinemática fue el golpe exacto que cambió la vara. Yo esperaba una pantalla de inicio rápida, un botón de Start y a correr. En cambio, el juego se tomó su tiempo para armar un arranque que parecía el comienzo de una película de espionaje: el agua oscura, el frío de Alaska, la música grave marcando el pulso y los créditos avanzando mientras la cámara se movía con criterio de director. Mientras los nombres seguían apareciendo, Snake ya avanzaba hacia la base de Shadow Moses y se quitaba la máscara frente al viento helado del muelle. Cuando el juego soltó la cámara sin un corte brusco, la cabeza hizo clic: el sillón dejaba de servir solo para mirar y pasaba a estar adentro de la escena."
+      "type": "img",
+      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039222/Gemini_Generated_Image_08df7d2c747dbdc2.jpg",
+      "caption": "Con mi hermano frente a la PlayStation · HAL Archives"
     },
     {
-      "type": "img",
-      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039242/Gemini_Generated_Image_45bd7b2a7bb9de44.jpg",
-      "caption": "Llegada a Shadow Moses · HAL Archives"
+      "type": "p",
+      "text": "La primera cinemática fue el golpe exacto que cambió la vara. Yo esperaba una pantalla de inicio rápida, un botón de Start y a correr. En cambio, el juego se tomó su tiempo para armar un arranque que parecía el comienzo de una película de espionaje: el agua oscura, el frío de Alaska, la música grave marcando el pulso y los créditos avanzando mientras la cámara se movía con criterio de director. Mientras los nombres seguían apareciendo, Snake ya avanzaba hacia la base de Shadow Moses y se quitaba la máscara frente al viento helado del muelle. Cuando el juego soltó la cámara sin un corte brusco, la cabeza hizo clic: el sillón dejaba de servir solo para mirar y pasaba a estar adentro de la escena."
     },
     {
       "type": "p",
@@ -35,17 +35,22 @@
       "text": "Liquid Snake figuraba como el líder de la revuelta, frío, calculador y con esa presencia de antagonista clásico que parecía saber demasiado sobre Snake. Revolver Ocelot era el pistolero sadista y experto en interrogatorios, la mano derecha de Liquid y el tipo que generaba desconfianza al instante. Sniper Wolf encarnaba a la francotiradora legendaria, capaz de esperar horas o días en la nieve sin mover un músculo. Vulcan Raven representaba al gigante chamán de Alaska, dueño de una fuerza física descomunal y un aura casi mística entre el hielo. Psycho Mantis se presentaba como el especialista psíquico con máscara de gas, capaz de leer mentes y manipular voluntades desde las sombras. Y Decoy Octopus era el maestro del disfraz y la infiltración, alguien tan ambiguo que ni siquiera se sabía si ya se había cruzado sin notarlo."
     },
     {
+      "type": "img",
+      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039235/Gemini_Generated_Image_de0ae5b36c023734.jpg",
+      "caption": "La unidad FOXHOUND · HAL Archives"
+    },
+    {
       "type": "p",
       "text": "Del otro lado, el códec armaba una red de aliados que en este primer tramo se sentía humana y verosímil. El coronel Roy Campbell era el viejo comandante y el puente con el Pentágono, un hombre dividido entre el deber militar y la culpa de haber sacado a Snake del retiro. Naomi Hunter era la especialista en genética y nanomáquinas, con una voz cálida que a la vez guardaba reservas difíciles de leer. Mei Ling, encargada del radar Soliton y de guardar las partidas, soltaba proverbios que bajaban un cambio en medio de la tensión. Nastasha Romanenko aportaba contexto técnico, histórico y nuclear sobre cada amenaza, acercando la ficción a un informe desclasificado. Y Master Miller, el viejo mentor de Alaska, funcionaba como esa voz serena y confiable que nadie ponía en duda."
     },
     {
-      "type": "p",
-      "text": "Con el doblaje al español y el peso de las voces, cada llamada dejaba de ser un menú de ayuda y se volvía una escena en sí misma. Ahí asomaba por primera vez esa inquietud difusa de que el juego rozaba algo que no debía tocar: la ilusión de realismo y la sospecha de que la cuarta pared no era tan gruesa como parecía. Después, la infiltración inicial obligaba a respetar cada esquina: leer conos de visión en el radar, golpear muros para distraer guardias, esconderse bajo estructuras y asumir que un descuido salía caro."
+      "type": "img",
+      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039242/Gemini_Generated_Image_45bd7b2a7bb9de44.jpg",
+      "caption": "Snake, yo y el equipo de soporte por códec · HAL Archives"
     },
     {
-      "type": "img",
-      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039240/Gemini_Generated_Image_d5f19e9559d697d4.jpg",
-      "caption": "Infiltración en la base · HAL Archives"
+      "type": "p",
+      "text": "Con el doblaje al español y el peso de las voces, cada llamada dejaba de ser un menú de ayuda y se volvía una escena en sí misma. Ahí asomaba por primera vez esa inquietud difusa de que el juego rozaba algo que no debía tocar: la ilusión de realismo y la sospecha de que la cuarta pared no era tan gruesa como parecía. Después, la infiltración inicial obligaba a respetar cada esquina: leer conos de visión en el radar, golpear muros para distraer guardias, esconderse bajo estructuras y asumir que un descuido salía caro."
     },
     {
       "type": "p",
@@ -54,11 +59,6 @@
     {
       "type": "p",
       "text": "Antes de asimilar esa muerte o escuchar con calma a Kenneth Baker, el juego empujaba al primer duelo formal contra un jefe: Revolver Ocelot. Baker estaba atado con explosivos C4 entre cables láser, y un paso en falso bastaba para que Ocelot hiciera girar su Colt Single Action Army con teatralidad de western infiltrado en una base nuclear. No era un coloso mecánico sino un pistolero veterano que obligaba a rodear pilares, calcular rebotes y leer el ritmo de cada round. Cuando la pelea parecía cerrarse, irrumpía una silueta borrosa con una espada, le rebanaba la mano derecha en un segundo y desaparecía sin rastro, sumando un fantasma más al tablero."
-    },
-    {
-      "type": "img",
-      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039237/Gemini_Generated_Image_d5f19e9559d697d4_1.jpg",
-      "caption": "Duelo contra Revolver Ocelot · HAL Archives"
     },
     {
       "type": "p",
@@ -71,11 +71,6 @@
     {
       "type": "p",
       "text": "Al salir hacia el cañón helado de Shadow Moses esperaba un contraste duro del primer CD: el tanque M1 Abrams con Vulcan Raven asomando por la escotilla. Era un cruce exigente y muy bien plantado por la desproporción entre un soldado a pie y un blindado, aunque funcionaba más como un muro táctico que como el clímax absoluto del viaje. Había que cegar sensores con granadas chaff, moverse entre la ventisca y meter explosivos en la escotilla hasta apagar el motor en medio de la nieve."
-    },
-    {
-      "type": "img",
-      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039236/Gemini_Generated_Image_4dac7763fe60e388_1.jpg",
-      "caption": "El cañón helado y el tanque M1 Abrams · HAL Archives"
     },
     {
       "type": "p",
@@ -91,8 +86,8 @@
     },
     {
       "type": "img",
-      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039235/Gemini_Generated_Image_de0ae5b36c023734.jpg",
-      "caption": "El Cyborg Ninja en el laboratorio · HAL Archives"
+      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039229/Gemini_Generated_Image_4dac7763fe60e388.jpg",
+      "caption": "Junto a Snake enfrentando al Cyborg Ninja · HAL Archives"
     },
     {
       "type": "p",
@@ -101,6 +96,11 @@
     {
       "type": "p",
       "text": "Con ese vínculo abierto, tocaba volver a contactar a Meryl para saber cómo seguía vigilando el sector. Escucharla al otro lado y coordinar el cruce en el edificio del comandante devolvía algo de aire después de tanta sangre, aunque a mí ya me cambiaba la forma de jugar: dejaba de sentirme solo en la base y empezaba a cargar con la presión de no fallarle a alguien más."
+    },
+    {
+      "type": "img",
+      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039236/Gemini_Generated_Image_4dac7763fe60e388_1.jpg",
+      "caption": "Con Snake y Meryl avanzando por la base · HAL Archives"
     },
     {
       "type": "p",
@@ -113,11 +113,6 @@
     {
       "type": "p",
       "text": "La secuencia previa combinaba terror psicológico y truco técnico sin red: leía la Memory Card y enumeraba partidas guardadas, pedía apoyar el control en el piso para hacerlo vibrar solo y cortaba la imagen con el cartel verde de HIDEO simulando un cambio de canal. En la PlayStation original, sin guías a mano ni clips que adelantaran el chiste, aquello dejaba sin aire."
-    },
-    {
-      "type": "img",
-      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039231/Gemini_Generated_Image_d5f19e9559d697d4_3.jpg",
-      "caption": "Psycho Mantis y el quiebre de la cuarta pared · HAL Archives"
     },
     {
       "type": "p",
@@ -136,11 +131,6 @@
       "text": "De vuelta en el pasillo subterráneo con el PSG 1 al hombro, el primer duelo contra Sniper Wolf cambiaba el pulso del juego por completo. Ya no servían los reflejos rápidos ni el cuerpo a cuerpo: todo se reducía a controlar la respiración, tomar Diazepam para aquietar el temblor de la mira y buscar el brillo fugaz de su silueta al fondo del corredor. Cada disparo era una pulseada de nervios en cámara lenta. Cuando por fin logré ganarle la batalla y el pasillo volvió a quedar en silencio, corrí hacia el final convencido de que había llegado a tiempo, pero ahí me cayó el balde de agua fría: Meryl ya no estaba, se la habían llevado secuestrada. Sin siquiera poder procesarlo, al cruzar el umbral Sniper Wolf me sorprendió por la espalda rodeada de soldados, desarmando cualquier sensación de victoria y arrastrándome directo hacia la sala de torturas donde ya esperaban Liquid Snake y Revolver Ocelot."
     },
     {
-      "type": "img",
-      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039229/Gemini_Generated_Image_4dac7763fe60e388.jpg",
-      "caption": "La emboscada de Sniper Wolf · HAL Archives"
-    },
-    {
       "type": "p",
       "text": "Despertar atado a esa camilla metálica con Liquid Snake y Revolver Ocelot mirándome desde arriba me volvió a cambiar las reglas del juego de un segundo para el otro. Ya no tenía armas ni margen para esconderme: estaba completamente a merced de ellos. Liquid hablaba con ese resentimiento extraño, dejando caer pistas sobre un pasado compartido que todavía no terminaba de encajar, mientras Ocelot disfrutaba el momento con una crueldad fría y metódica. Cuando arrancó la tortura eléctrica, lo difícil no era entender una estrategia compleja, sino la ejecución física: había que machacar el botón de círculo a toda velocidad y sin parar para aguantar las descargas. Encima Ocelot volvía a romper la cuarta pared advirtiendo que no había continuaciones si moría ahí y que el juego detectaba y penalizaba si intentabas hacer trampa usando un control con turbo. Para mí fue el reto más complicado del juego en relación al poco tiempo y el objetivo que exigía, sobre todo según la dificultad en la que estuvieras jugando. Me costó muchísimo, sentí que estuve al borde de romper el joystick de tanto apretarlo, y aunque no llegué a destruirlo, terminar sobreviviendo a esa prueba se sintió como un alivio físico real sabiendo que aguantar definía el destino de Meryl."
     },
@@ -149,22 +139,32 @@
       "text": "Después de la primera sesión me tiraron en una celda fría, y el golpe psicológico no aflojó ni un segundo: en el rincón estaba el cadáver del verdadero Donald Anderson, ya descompuesto desde hacía días. Ese detalle me dejó helado, porque significaba que el hombre con el que había hablado al principio de la misión no era quien decía ser, y la paranoia volvía a dispararse. Por suerte, entre tanto encierro aparecía un respiro casi cómico con Johnny, el guardia con problemas estomacales, y sobre todo con la llegada de Otacon usando su camuflaje óptico para colarme ayuda a escondidas. Cuando me pasó la botella de kétchup, la tarjeta y el pañuelo de Sniper Wolf, sentí de nuevo ese alivio de no estar solo. Tirarme al piso fingiendo estar muerto en un charco de kétchup para engañar al guardia y recuperar mi equipo fue uno de esos momentos ingeniosos que solo se le ocurrían a este juego."
     },
     {
-      "type": "img",
-      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039222/Gemini_Generated_Image_08df7d2c747dbdc2.jpg",
-      "caption": "La sala de torturas y el escape de la celda · HAL Archives"
-    },
-    {
       "type": "p",
       "text": "Con el equipo de vuelta en las manos, el camino hacia la torre de comunicaciones se volvió una carrera frenética. Subir esas escaleras interminables con decenas de soldados persiguiéndome desde abajo, lanzando granadas aturdidoras mientras la cámara me encerraba en el espacio, era pura adrenalina sin pausa. Al llegar a la cima y bajar haciendo rappel por la pared exterior de la torre bajo el fuego enemigo, el juego ya parecía una película de acción a escala gigante. Y arriba de todo esperaba Liquid Snake en su helicóptero Hind D, rugiendo entre la nieve y los escombros. Enfrentar a un helicóptero de combate con un lanzamisiles Stinger, esquivando ráfagas detrás de las cajas de cemento mientras el viento y las explosiones tapaban todo, fue una locura de ruido y tensión que te dejaba con el corazón a mil antes de encarar el tramo final del primer disco."
     },
     {
-      "type": "img",
-      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039222/Gemini_Generated_Image_d5f19e9559d697d4_2.jpg",
-      "caption": "La torre de comunicaciones y el Hind D · HAL Archives"
-    },
-    {
       "type": "p",
       "text": "Nota de edición: esta crónica entra en pausa por el momento. La infiltración en Shadow Moses sigue en desarrollo y pronto continuará desde el final del primer disco hasta el desenlace completo del segundo CD."
+    },
+    {
+      "type": "img",
+      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039240/Gemini_Generated_Image_d5f19e9559d697d4.jpg",
+      "caption": "Junto a Snake peleando contra Sniper Wolf en el campo nevado · HAL Archives"
+    },
+    {
+      "type": "img",
+      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039222/Gemini_Generated_Image_d5f19e9559d697d4_2.jpg",
+      "caption": "Bajando por el ascensor del hangar charlando con Master Miller sobre Naomi · HAL Archives"
+    },
+    {
+      "type": "img",
+      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039237/Gemini_Generated_Image_d5f19e9559d697d4_1.jpg",
+      "caption": "Junto a Snake enfrentando a Vulcan Raven y su minigun · HAL Archives"
+    },
+    {
+      "type": "img",
+      "src": "https://res.cloudinary.com/anibrqcc/image/upload/v1798039231/Gemini_Generated_Image_d5f19e9559d697d4_3.jpg",
+      "caption": "Escapando en jeep por el túnel con Snake y Meryl · HAL Archives"
     }
   ]
 }
