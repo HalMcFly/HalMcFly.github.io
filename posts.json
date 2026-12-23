@@ -5,29 +5,23 @@
     "category": "cine",
     "subtag": "ensayo",
     "date": "2026-12-23",
-    "title": "Encuadres que sostienen una película",
-    "standfirst": "Nota de apertura para probar el suplemento.",
+    "title": "El peso del encuadre cuando sobra el diálogo",
+    "standfirst": "Reseña larga con capturas intercaladas, enlaces y notas al margen.",
     "cover": "https://res.cloudinary.com/demo/image/upload/sample.jpg",
-    "caption": "Captura de referencia · Cloudinary",
-    "paragraphs": [
-      "Primer párrafo de la reseña o reflexión.",
-      "Segundo párrafo con el cierre."
-    ],
-    "youtubeId": ""
-  },
-  {
-    "id": "hal-02",
-    "edition": "ED. 02",
-    "category": "musica",
-    "subtag": "album",
-    "date": "2026-12-22",
-    "title": "Discos para escuchar de noche",
-    "standfirst": "Producción, transiciones y climas.",
-    "cover": "https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg",
-    "caption": "Archivo de referencia · Cloudinary",
-    "paragraphs": [
-      "Cuando un disco funciona como arco completo, el orden de pistas importa tanto como el sonido."
-    ],
-    "youtubeId": ""
+    "caption": "Plano de apertura · Cloudinary",
+    "blocks": [
+      { "type": "p", "text": "Arranca con tu primera idea larga sobre la película o la serie." },
+      { "type": "img", "src": "https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg", "caption": "Uso de luz y contraste en el segundo acto", "layout": "wide" },
+      { "type": "quote", "text": "Una cita que quieras resaltar.", "cite": "O tu propia síntesis" },
+      {
+        "type": "gallery",
+        "items": [
+          { "src": "https://res.cloudinary.com/demo/image/upload/cld-sample-3.jpg", "caption": "Detalle A" },
+          { "src": "https://res.cloudinary.com/demo/image/upload/cld-sample-4.jpg", "caption": "Detalle B" }
+        ]
+      },
+      { "type": "link", "label": "Ficha / referencia externa", "url": "https://example.com", "note": "Contexto adicional fuera del blog." },
+      { "type": "video", "youtubeId": "" }
+    ]
   }
 ]
