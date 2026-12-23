@@ -1,0 +1,17 @@
+[
+  {
+    "id": "ed-01",
+    "edition": "ED. 01",
+    "category": "cine",
+    "date": "2026-12-23",
+    "title": "El peso del encuadre cuando sobra el diálogo",
+    "standfirst": "Primera crónica en formato columna: por qué ciertas escenas respiran mejor en silencio.",
+    "cover": "https://res.cloudinary.com/demo/image/upload/sample.jpg",
+    "caption": "Captura de referencia · Archivo externo en Cloudinary",
+    "paragraphs": [
+      "Cuando una película confía en el montaje y en la luz, el espectador deja de esperar explicaciones.",
+      "Acá iría tu opinión completa, con el mismo ritmo de una nota de suplemento dominical."
+    ],
+    "youtubeId": ""
+  }
+]
