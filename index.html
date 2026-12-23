@@ -32,6 +32,11 @@
       padding: 24px 16px 88px;
       position: relative;
       overflow-x: hidden;
+      caret-color: transparent;
+    }
+
+    input, textarea, [contenteditable="true"] {
+      caret-color: auto;
     }
 
     .parallax-layer {
@@ -179,6 +184,7 @@
     .lead-story, .brief {
       position: relative;
       cursor: pointer;
+      user-select: none;
     }
 
     .lead-story:hover, .brief:hover { border-color: rgba(104, 159, 122, 0.55); transform: translateY(-2px); }
@@ -190,18 +196,19 @@
       object-fit: cover;
       border: 1px solid var(--rule);
       margin-bottom: 10px;
+      display: block;
     }
 
     .caption { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); margin-bottom: 14px; }
     .brief-meta { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--amber); margin-bottom: 6px; }
     .lead-story h2 { font-size: clamp(24px, 3.3vw, 34px); line-height: 1.18; margin-bottom: 10px; }
     .standfirst { font-style: italic; color: var(--muted); font-size: 18px; margin-bottom: 14px; }
-    .lead-excerpt { font-size: 16.5px; color: var(--ink); margin-bottom: 14px; }
+    .lead-excerpt { font-size: 16.5px; color: var(--ink); margin-bottom: 8px; }
 
     .side-column { display: flex; flex-direction: column; gap: 16px; }
     .brief { border-left: 3px solid var(--amber); padding: 14px 16px; }
     .brief h3 { font-size: 19px; line-height: 1.25; margin-bottom: 6px; }
-    .brief p { font-size: 14.5px; color: var(--muted); margin-bottom: 10px; }
+    .brief p { font-size: 14.5px; color: var(--muted); margin-bottom: 0; }
 
     .btn {
       position: relative;
@@ -223,7 +230,7 @@
     .article-view { max-width: 780px; margin: 0 auto; padding: 28px clamp(18px, 4vw, 42px) 44px; }
     .article-toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px dashed var(--rule); }
     .article-view h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin-bottom: 10px; }
-    .article-view .hero-img { width: 100%; max-height: 460px; object-fit: cover; border: 1px solid var(--rule); margin: 14px 0 8px; }
+    .article-view .hero-img { width: 100%; max-height: 460px; object-fit: cover; border: 1px solid var(--rule); margin: 14px 0 8px; display: block; }
     .article-view p { font-size: 19px; margin-bottom: 16px; }
 
     .article-view blockquote { border-left: 3px solid var(--amber); padding: 6px 0 6px 18px; margin: 22px 0; font-style: italic; font-size: 20px; }
@@ -247,7 +254,6 @@
     .video-box { clear: both; aspect-ratio: 16 / 9; border: 1px solid var(--rule); margin: 22px 0; }
     .video-box iframe { width: 100%; height: 100%; border: 0; }
     .clearfix::after { content: ""; display: block; clear: both; }
-    .source-note { margin-top: 24px; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--muted); text-align: center; }
   </style>
 </head>
 <body>
@@ -280,10 +286,11 @@
     </section>
 
     <main id="app"></main>
-    <p class="source-note" id="source-note"></p>
   </div>
 
   <script>
+    const MAX_HOME_POSTS = 7;
+
     const SUBTAGS = {
       animacion: ["anime", "cartoon", "corto"],
       lectura: ["libro", "manga", "comic"],
@@ -345,10 +352,8 @@
         if (!valid.length) throw new Error("Sin reseñas válidas");
 
         posts = sortDesc(valid);
-        document.getElementById("source-note").textContent = `Fuente: posts/index.json (${posts.length} reseñas) · Media en Cloudinary`;
       } catch {
         posts = sortDesc(FALLBACK_POSTS);
-        document.getElementById("source-note").textContent = "Respaldo local activo (revisa rutas en posts/index.json)";
       }
 
       if (posts[0]?.date) document.getElementById("edition-date").textContent = `ÚLTIMA: ${posts[0].date}`;
@@ -430,7 +435,9 @@
       if (currentSub !== "all") list = list.filter((p) => (p.subtag || "").toLowerCase() === currentSub);
       if (!list.length) { appEl.innerHTML = "<p>Todavía no hay reseñas en esta sección.</p>"; replayViewAnimation(); return; }
 
-      const [lead, ...rest] = list;
+      const limited = list.slice(0, MAX_HOME_POSTS);
+      const [lead, ...rest] = limited;
+
       appEl.innerHTML = `
         <div class="edition-grid">
           <article class="lead-story" data-open="${lead.id}">
@@ -440,7 +447,6 @@
             <h2>${lead.title}</h2>
             <p class="standfirst">${lead.standfirst || ""}</p>
             <p class="lead-excerpt">${lead.blocks?.find((b) => b.type === "p")?.text || ""}</p>
-            <button class="btn" data-open="${lead.id}">Leer reseña completa →</button>
           </article>
           <aside class="side-column">
             ${rest.map((p) => `
@@ -448,7 +454,6 @@
                 <div class="brief-meta">${p.edition || ""} · ${p.category.toUpperCase()}${p.subtag ? " / " + p.subtag.toUpperCase() : ""} · ${p.date}</div>
                 <h3>${p.title}</h3>
                 <p>${p.standfirst || ""}</p>
-                <button class="btn" data-open="${p.id}">Abrir reseña</button>
               </article>
             `).join("")}
           </aside>
