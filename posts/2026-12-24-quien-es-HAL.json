@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-24-que-es-hal-archives",
+  "edition": "ED. 00",
+  "category": "diario",
+  "subtag": "",
+  "date": "2026-12-24",
+  "title": "¿Qué es HAL Archives?",
+  "standfirst": "Un capricho, una premisa bajo llave y una bitácora personal para tirar del hilo de la curiosidad.",
+  "cover": "https://res.cloudinary.com/anibrqcc/image/upload/v1798157674/Gemini_Generated_Image_7b081f92058bd3a3.jpg",
+  "caption": "Portada · HAL Archives",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "Soy Hal: un pibe ingeniero al que le fascinan las cosas que suelen caer bajo la etiqueta de geek, la música, la cultura, los libros y, por sobre todas las cosas, la curiosidad y las aventuras."
+    },
+    {
+      "type": "p",
+      "text": "Si tengo que ser honesto, este blog nació un poco por capricho y otro poco a partir de una premisa que no puede ser contada. Ese origen queda guardado bajo llave, pero me sirve como punto de partida para algo mucho más simple y, a la vez, más libre: armar un archivo propio donde poder volcar anécdotas, críticas, recuerdos e historias vistas estrictamente desde mi perspectiva."
+    },
+    {
+      "type": "p",
+      "text": "HAL Archives no pretende ser un portal de reseñas frías ni una enciclopedia objetiva. Es una bitácora personal. Un lugar donde un videojuego viejo, una película de animación, un disco, un libro o una tarde cualquiera pueden cruzarse sin pedir permiso, siempre con la excusa de pensar un rato, rescatar algo que valga la pena y dejar registro antes de que la memoria haga de las suyas."
+    },
+    {
+      "type": "p",
+      "text": "Al final, no hay un gran plan maestro detrás de estas páginas: solo las ganas de escribir, de compartir lo que me mueve y de seguir tirando del hilo de la curiosidad para ver adónde lleva."
+    },
+    {
+      "type": "quote",
+      "text": "Esto fue una pequeña presentación de Hal.",
+      "cite": "HAL Archives"
+    }
+  ]
+}
